@@ -1,0 +1,174 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NYC Auction Scout//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brooklyn car auctions
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:auction-120226-brooklyn@nyc-auction-scout
+DTSTAMP:20261119T031300Z
+LAST-MODIFIED:20261119T031300Z
+DTSTART:20261202T143000Z
+DTEND:20261202T163000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 60 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-120226-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120426-brooklyn@nyc-auction-scout
+DTSTAMP:20261124T203700Z
+LAST-MODIFIED:20261124T203700Z
+DTSTART:20261204T143000Z
+DTEND:20261204T163000Z
+SUMMARY:Brooklyn car auction\, 62 lots
+LOCATION:Breen Bros Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 62 lots\, 39 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-120426-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120426-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120426-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120926-brooklyn@nyc-auction-scout
+DTSTAMP:20261130T231800Z
+LAST-MODIFIED:20261130T231800Z
+DTSTART:20261209T150000Z
+DTEND:20261209T170000Z
+SUMMARY:Brooklyn car auction\, 70 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 70 lots\, 40 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120926-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120926-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120926-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126-brooklyn@nyc-auction-scout
+DTSTAMP:20261130T231800Z
+LAST-MODIFIED:20261130T231800Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Brooklyn car auction\, 75 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 75 lots\, 53 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121626-brooklyn@nyc-auction-scout
+DTSTAMP:20261124T203700Z
+LAST-MODIFIED:20261124T203700Z
+DTSTART:20261216T143000Z
+DTEND:20261216T163000Z
+SUMMARY:Brooklyn car auction\, 95 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 95 lots\, 76 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-121626-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121626-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121626-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121826-brooklyn@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261218T143000Z
+DTEND:20261218T163000Z
+SUMMARY:Brooklyn car auction\, 95 lots
+LOCATION:Breen Bros Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 95 lots\, 50 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-121826-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121826-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121826-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122126-brooklyn@nyc-auction-scout
+DTSTAMP:20261207T234600Z
+LAST-MODIFIED:20261207T234600Z
+DTSTART:20261221T143000Z
+DTEND:20261221T163000Z
+SUMMARY:Brooklyn car auction\, 66 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 66 lots\, 41 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-122126-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122126-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122126-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122326-brooklyn@nyc-auction-scout
+DTSTAMP:20261212T031200Z
+LAST-MODIFIED:20261212T031200Z
+DTSTART:20261223T150000Z
+DTEND:20261223T170000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 36 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122326-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122326-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122326-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-123026-brooklyn@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261230T143000Z
+DTEND:20261230T163000Z
+SUMMARY:Brooklyn car auction\, 92 lots
+LOCATION:Breen Brothers\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 92 lots\, 46 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-123026-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-123026-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-123026-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

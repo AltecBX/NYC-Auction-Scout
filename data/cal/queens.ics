@@ -1,0 +1,202 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NYC Auction Scout//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Queens car auctions
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:auction-120226-queens@nyc-auction-scout
+DTSTAMP:20261116T201800Z
+LAST-MODIFIED:20261116T201800Z
+DTSTART:20261202T150000Z
+DTEND:20261202T170000Z
+SUMMARY:Queens car auction\, 75 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 75 lots\, 54 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120226-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120226.1-queens@nyc-auction-scout
+DTSTAMP:20261120T183000Z
+LAST-MODIFIED:20261120T183000Z
+DTSTART:20261202T150000Z
+DTEND:20261202T170000Z
+SUMMARY:Queens car auction\, 49 lots
+LOCATION:Queens Five J's\, 62-02 Beach Channel Drive\, Queens\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 49 lots\, 26 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120226.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120326-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261203T150000Z
+DTEND:20261203T170000Z
+SUMMARY:Queens car auction\, 46 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 46 lots\, 23 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120326-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120326.1-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261203T153000Z
+DTEND:20261203T173000Z
+SUMMARY:Queens car auction\, 18 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 18 lots\, 18 with no lienholder l
+ isted.\nStarts 10:30am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120326.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Queens car auction\, 42 lots
+LOCATION:5j's Automotive\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 42 lots\, 16 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126.1-queens@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Queens car auction\, 34 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 34 lots\, 15 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121626-queens@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261216T150000Z
+DTEND:20261216T170000Z
+SUMMARY:Queens car auction\, 50 lots
+LOCATION:Queens Five J's\, 62-02 Beach Channel Drive\, Queens\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 50 lots\, 27 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121626-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121626-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121626-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121726-queens@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261217T150000Z
+DTEND:20261217T170000Z
+SUMMARY:Queens car auction\, 71 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 71 lots\, 42 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121726-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121726-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121726-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121826-queens@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261218T170000Z
+DTEND:20261218T190000Z
+SUMMARY:Queens car auction\, 38 lots
+LOCATION:Five J's Automotive\, 62-02 Beach Channel Drive\, Far Rockaway\, N
+ Y 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 38 lots\, 22 with no lienholder l
+ isted.\nStarts 12:00pm. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121826-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121826-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121826-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122926-queens@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261229T150000Z
+DTEND:20261229T170000Z
+SUMMARY:Queens car auction\, 59 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 59 lots\, 26 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122926-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122926-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122926-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122926.1-queens@nyc-auction-scout
+DTSTAMP:20261215T073200Z
+LAST-MODIFIED:20261215T073200Z
+DTSTART:20261229T153000Z
+DTEND:20261229T173000Z
+SUMMARY:Queens car auction\, 60 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 60 lots\, 31 with no lienholder l
+ isted.\nStarts 10:30am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122926.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122926.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122926.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

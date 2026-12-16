@@ -1,0 +1,537 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NYC Auction Scout//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NYC car auctions
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:auction-120226-brooklyn@nyc-auction-scout
+DTSTAMP:20261119T031300Z
+LAST-MODIFIED:20261119T031300Z
+DTSTART:20261202T143000Z
+DTEND:20261202T163000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 60 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-120226-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120226-queens@nyc-auction-scout
+DTSTAMP:20261116T201800Z
+LAST-MODIFIED:20261116T201800Z
+DTSTART:20261202T150000Z
+DTEND:20261202T170000Z
+SUMMARY:Queens car auction\, 75 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 75 lots\, 54 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120226-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120226.1-queens@nyc-auction-scout
+DTSTAMP:20261120T183000Z
+LAST-MODIFIED:20261120T183000Z
+DTSTART:20261202T150000Z
+DTEND:20261202T170000Z
+SUMMARY:Queens car auction\, 49 lots
+LOCATION:Queens Five J's\, 62-02 Beach Channel Drive\, Queens\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 49 lots\, 26 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120226.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120226.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120226.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120326-bronx@nyc-auction-scout
+DTSTAMP:20261119T031300Z
+LAST-MODIFIED:20261119T031300Z
+DTSTART:20261203T150000Z
+DTEND:20261203T170000Z
+SUMMARY:Bronx car auction\, 61 lots
+LOCATION:Five J's\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 61 lots\, 36 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120326-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120326-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261203T150000Z
+DTEND:20261203T170000Z
+SUMMARY:Queens car auction\, 46 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 46 lots\, 23 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120326-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120326.1-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261203T153000Z
+DTEND:20261203T173000Z
+SUMMARY:Queens car auction\, 18 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 18 lots\, 18 with no lienholder l
+ isted.\nStarts 10:30am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120326.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120426-bronx@nyc-auction-scout
+DTSTAMP:20261114T021900Z
+LAST-MODIFIED:20261114T021900Z
+DTSTART:20261204T153000Z
+DTEND:20261204T173000Z
+SUMMARY:Bronx car auction\, 44 lots
+LOCATION:5 J's Automotive\, 4825 Baldwin St\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 44 lots\, 17 with no lienholder l
+ isted.\nStarts 10:30am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120426-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120426-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120426-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120426-brooklyn@nyc-auction-scout
+DTSTAMP:20261124T203700Z
+LAST-MODIFIED:20261124T203700Z
+DTSTART:20261204T143000Z
+DTEND:20261204T163000Z
+SUMMARY:Brooklyn car auction\, 62 lots
+LOCATION:Breen Bros Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 62 lots\, 39 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-120426-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120426-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120426-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-120926-brooklyn@nyc-auction-scout
+DTSTAMP:20261130T231800Z
+LAST-MODIFIED:20261130T231800Z
+DTSTART:20261209T150000Z
+DTEND:20261209T170000Z
+SUMMARY:Brooklyn car auction\, 70 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 70 lots\, 40 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-120926-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120926-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120926-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126-bronx@nyc-auction-scout
+DTSTAMP:20261127T192600Z
+LAST-MODIFIED:20261127T192600Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Bronx car auction\, 84 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 84 lots\, 47 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126-brooklyn@nyc-auction-scout
+DTSTAMP:20261130T231800Z
+LAST-MODIFIED:20261130T231800Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Brooklyn car auction\, 75 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 75 lots\, 53 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126-queens@nyc-auction-scout
+DTSTAMP:20261118T034000Z
+LAST-MODIFIED:20261118T034000Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Queens car auction\, 42 lots
+LOCATION:5j's Automotive\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 42 lots\, 16 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121126.1-queens@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Queens car auction\, 34 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 34 lots\, 15 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121126.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121126.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121126.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-12142026-statenisland@nyc-auction-scout
+DTSTAMP:20261120T183000Z
+LAST-MODIFIED:20261120T183000Z
+DTSTART:20261214T160000Z
+DTEND:20261214T180000Z
+SUMMARY:Staten Island car auction\, 71 lots
+LOCATION:Breen Brothers\, 566 Industrial Loop\, Staten Island\, NY 10309
+DESCRIPTION:NYC Sheriff vehicle auction\, 71 lots\, 23 with no lienholder l
+ isted.\nStarts 11:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-12142026-statenisland\nCity l
+ ist: https://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-1214
+ 2026-statenisland.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-12142026-stat
+ enisland
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121526-bronx@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261215T150000Z
+DTEND:20261215T170000Z
+SUMMARY:Bronx car auction\, 52 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10465
+DESCRIPTION:NYC Sheriff vehicle auction\, 52 lots\, 20 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121526-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121526-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121526-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121626-bronx@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261216T160000Z
+DTEND:20261216T180000Z
+SUMMARY:Bronx car auction\, 80 lots
+LOCATION:Five J's Automotive Ltd\, 4825 Baldwin Street Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 37 with no lienholder l
+ isted.\nStarts 11:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121626-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121626-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121626-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121626-brooklyn@nyc-auction-scout
+DTSTAMP:20261124T203700Z
+LAST-MODIFIED:20261124T203700Z
+DTSTART:20261216T143000Z
+DTEND:20261216T163000Z
+SUMMARY:Brooklyn car auction\, 95 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 95 lots\, 76 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-121626-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121626-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121626-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121626-queens@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261216T150000Z
+DTEND:20261216T170000Z
+SUMMARY:Queens car auction\, 50 lots
+LOCATION:Queens Five J's\, 62-02 Beach Channel Drive\, Queens\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 50 lots\, 27 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121626-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121626-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121626-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121726-bronx@nyc-auction-scout
+DTSTAMP:20261202T075100Z
+LAST-MODIFIED:20261202T075100Z
+DTSTART:20261217T150000Z
+DTEND:20261217T170000Z
+SUMMARY:Bronx car auction\, 68 lots
+LOCATION:Five J's\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 68 lots\, 35 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121726-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121726-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121726-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121726-queens@nyc-auction-scout
+DTSTAMP:20261203T122900Z
+LAST-MODIFIED:20261203T122900Z
+DTSTART:20261217T150000Z
+DTEND:20261217T170000Z
+SUMMARY:Queens car auction\, 71 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 71 lots\, 42 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121726-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121726-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121726-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121826-bronx@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261218T150000Z
+DTEND:20261218T170000Z
+SUMMARY:Bronx car auction\, 78 lots
+LOCATION:Five J"s Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 78 lots\, 25 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121826-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121826-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121826-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121826-brooklyn@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261218T143000Z
+DTEND:20261218T163000Z
+SUMMARY:Brooklyn car auction\, 95 lots
+LOCATION:Breen Bros Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 95 lots\, 50 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-121826-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121826-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121826-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-121826-queens@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261218T170000Z
+DTEND:20261218T190000Z
+SUMMARY:Queens car auction\, 38 lots
+LOCATION:Five J's Automotive\, 62-02 Beach Channel Drive\, Far Rockaway\, N
+ Y 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 38 lots\, 22 with no lienholder l
+ isted.\nStarts 12:00pm. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-121826-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121826-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121826-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122126-bronx@nyc-auction-scout
+DTSTAMP:20261207T234600Z
+LAST-MODIFIED:20261207T234600Z
+DTSTART:20261221T150000Z
+DTEND:20261221T170000Z
+SUMMARY:Bronx car auction\, 54 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 54 lots\, 18 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122126-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122126-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122126-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122126-brooklyn@nyc-auction-scout
+DTSTAMP:20261207T234600Z
+LAST-MODIFIED:20261207T234600Z
+DTSTART:20261221T143000Z
+DTEND:20261221T163000Z
+SUMMARY:Brooklyn car auction\, 66 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 66 lots\, 41 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-122126-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122126-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122126-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122326-brooklyn@nyc-auction-scout
+DTSTAMP:20261212T031200Z
+LAST-MODIFIED:20261212T031200Z
+DTSTART:20261223T150000Z
+DTEND:20261223T170000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 36 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122326-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122326-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122326-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122826-bronx@nyc-auction-scout
+DTSTAMP:20261212T031200Z
+LAST-MODIFIED:20261212T031200Z
+DTSTART:20261228T150000Z
+DTEND:20261228T170000Z
+SUMMARY:Bronx car auction\, 53 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 53 lots\, 32 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122826-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122826-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122826-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122926-queens@nyc-auction-scout
+DTSTAMP:20261210T004700Z
+LAST-MODIFIED:20261210T004700Z
+DTSTART:20261229T150000Z
+DTEND:20261229T170000Z
+SUMMARY:Queens car auction\, 59 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 59 lots\, 26 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122926-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122926-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122926-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-122926.1-queens@nyc-auction-scout
+DTSTAMP:20261215T073200Z
+LAST-MODIFIED:20261215T073200Z
+DTSTART:20261229T153000Z
+DTEND:20261229T173000Z
+SUMMARY:Queens car auction\, 60 lots
+LOCATION:5 J's Towing\, 62-02 Beach Channel Drive\, Arverne\, NY 11692
+DESCRIPTION:NYC Sheriff vehicle auction\, 60 lots\, 31 with no lienholder l
+ isted.\nStarts 10:30am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-122926.1-queens\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-122926.1-q
+ ueens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122926.1-quee
+ ns
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-123026-brooklyn@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261230T143000Z
+DTEND:20261230T163000Z
+SUMMARY:Brooklyn car auction\, 92 lots
+LOCATION:Breen Brothers\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 92 lots\, 46 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-123026-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-123026-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-123026-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

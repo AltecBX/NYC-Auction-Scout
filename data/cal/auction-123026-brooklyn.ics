@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NYC Auction Scout//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brooklyn car auction
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:auction-123026-brooklyn@nyc-auction-scout
+DTSTAMP:20261204T185600Z
+LAST-MODIFIED:20261204T185600Z
+DTSTART:20261230T143000Z
+DTEND:20261230T163000Z
+SUMMARY:Brooklyn car auction\, 92 lots
+LOCATION:Breen Brothers\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 92 lots\, 46 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-123026-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-123026-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-123026-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
