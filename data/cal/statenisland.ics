@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NYC Auction Scout//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Staten Island car auctions
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:auction-12142026-statenisland@nyc-auction-scout
+DTSTAMP:20261120T183000Z
+LAST-MODIFIED:20261120T183000Z
+DTSTART:20261214T160000Z
+DTEND:20261214T180000Z
+SUMMARY:Staten Island car auction\, 71 lots
+LOCATION:Breen Brothers\, 566 Industrial Loop\, Staten Island\, NY 10309
+DESCRIPTION:NYC Sheriff vehicle auction\, 71 lots\, 23 with no lienholder l
+ isted.\nStarts 11:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-12142026-statenisland\nCity l
+ ist: https://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-1214
+ 2026-statenisland.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-12142026-stat
+ enisland
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

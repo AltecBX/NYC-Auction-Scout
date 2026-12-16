@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import view_check  # noqa: E402
 import history  # noqa: E402
 import balances  # noqa: E402
+import calfeed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1102,6 +1103,10 @@ def main():
     dump(OUT, {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "auctions": auctions})
     dump(RAW, raw); dump(VIN_CACHE, vc); dump(MODEL_CACHE, mc); dump(PHOTO_CACHE, pc); dump(NCAP_CACHE, nc); dump(NAMES_CACHE, nn)
     dump(HIST_CACHE, hc)
+    try:                                              # calendar files must never cost an auction update
+        calfeed.write(auctions, DATA / "cal")
+    except Exception as e:
+        print("calendar files not written:", e)
     print(f"wrote {len(auctions)} auctions, {sum(len(x['cars']) for x in auctions)} lots")
 
 if __name__ == "__main__":
