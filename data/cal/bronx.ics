@@ -8,23 +8,6 @@ X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:auction-120326-bronx@nyc-auction-scout
-DTSTAMP:20261119T031300Z
-LAST-MODIFIED:20261119T031300Z
-DTSTART:20261203T150000Z
-DTEND:20261203T170000Z
-SUMMARY:Bronx car auction\, 61 lots
-LOCATION:Five J's\, 4825 Baldwin Street\, Bronx\, NY 10470
-DESCRIPTION:NYC Sheriff vehicle auction\, 61 lots\, 36 with no lienholder l
- isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
- are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
- bx.github.io/NYC-Auction-Scout/#sale=auction-120326-bronx\nCity list: http
- s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-120326-bronx.
- pdf
-URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-120326-bronx
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:auction-120426-bronx@nyc-auction-scout
 DTSTAMP:20261114T021900Z
 LAST-MODIFIED:20261114T021900Z
