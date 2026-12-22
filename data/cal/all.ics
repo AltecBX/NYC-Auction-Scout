@@ -394,4 +394,38 @@ URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-123026-brookl
  yn
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:auction-1626-queens@nyc-auction-scout
+DTSTAMP:20261222T173100Z
+LAST-MODIFIED:20261222T173100Z
+DTSTART:20270106T143000Z
+DTEND:20270106T163000Z
+SUMMARY:Queens car auction\, 58 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 58 lots\, 35 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-1626-queens\nCity list: https:
+ //www.nyc.gov/assets/finance/downloads/pdf/auction/auction-1626-queens.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-1626-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-11126-statenisland@nyc-auction-scout
+DTSTAMP:20261222T173100Z
+LAST-MODIFIED:20261222T173100Z
+DTSTART:20270111T160000Z
+DTEND:20270111T180000Z
+SUMMARY:Staten Island car auction\, 67 lots
+LOCATION:Breen Brothers\, 566 Industrial Loop\, Staten Island\, NY 10309
+DESCRIPTION:NYC Sheriff vehicle auction\, 67 lots\, 30 with no lienholder l
+ isted.\nStarts 11:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-11126-statenisland\nCity list
+ : https://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-11126-s
+ tatenisland.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-11126-stateni
+ sland
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR
