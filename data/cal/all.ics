@@ -8,23 +8,6 @@ X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:auction-121526-bronx@nyc-auction-scout
-DTSTAMP:20261203T122900Z
-LAST-MODIFIED:20261203T122900Z
-DTSTART:20261215T150000Z
-DTEND:20261215T170000Z
-SUMMARY:Bronx car auction\, 52 lots
-LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10465
-DESCRIPTION:NYC Sheriff vehicle auction\, 52 lots\, 20 with no lienholder l
- isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
- are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
- bx.github.io/NYC-Auction-Scout/#sale=auction-121526-bronx\nCity list: http
- s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-121526-bronx.
- pdf
-URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-121526-bronx
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:auction-121626-bronx@nyc-auction-scout
 DTSTAMP:20261203T122900Z
 LAST-MODIFIED:20261203T122900Z
@@ -288,6 +271,44 @@ URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-123026-brookl
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:auction-010627-brooklyn@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 21 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010627-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010627-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010627-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010627-brooklyn2@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270106T150000Z
+DTEND:20270106T170000Z
+SUMMARY:Brooklyn2 car auction\, 80 lots
+LOCATION:Breen Brothers Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 112
+ 14
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 21 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010627-brooklyn2\nCity list: 
+ https://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010627-br
+ ooklyn2.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010627-brookl
+ yn2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:auction-1626-queens@nyc-auction-scout
 DTSTAMP:20261222T173100Z
 LAST-MODIFIED:20261222T173100Z
@@ -301,6 +322,76 @@ DESCRIPTION:NYC Sheriff vehicle auction\, 58 lots\, 35 with no lienholder l
  x.github.io/NYC-Auction-Scout/#sale=auction-1626-queens\nCity list: https:
  //www.nyc.gov/assets/finance/downloads/pdf/auction/auction-1626-queens.pdf
 URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-1626-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010827-bronx@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270108T150000Z
+DTEND:20270108T170000Z
+SUMMARY:Bronx car auction\, 69 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 69 lots\, 38 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010827-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010827-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010827-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010827-brooklyn2@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270108T143000Z
+DTEND:20270108T163000Z
+SUMMARY:Brooklyn2 car auction\, 80 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Pkwy\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 35 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-010827-brooklyn2\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010827-bro
+ oklyn2.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010827-brookl
+ yn2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010827-queens@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270108T170000Z
+DTEND:20270108T190000Z
+SUMMARY:Queens car auction\, 41 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 41 lots\, 20 with no lienholder l
+ isted.\nStarts 12:00pm. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010827-queens\nCity list: htt
+ ps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010827-queen
+ s.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010827-queens
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010827-queens2@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270108T170000Z
+DTEND:20270108T190000Z
+SUMMARY:Queens2 car auction\, 41 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 41 lots\, 20 with no lienholder l
+ isted.\nStarts 12:00pm. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010827-queens2\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010827-quee
+ ns2.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010827-queens
+ 2
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -319,6 +410,58 @@ DESCRIPTION:NYC Sheriff vehicle auction\, 67 lots\, 30 with no lienholder l
  tatenisland.pdf
 URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-11126-stateni
  sland
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-011327-bronx@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270113T160000Z
+DTEND:20270113T180000Z
+SUMMARY:Bronx car auction\, 99 lots
+LOCATION:Five J's Automotive Ltd\, 4825 Baldwin Street Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 99 lots\, 52 with no lienholder l
+ isted.\nStarts 11:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-011327-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011327-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011327-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-011427-queens2@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270114T150000Z
+DTEND:20270114T170000Z
+SUMMARY:Queens2 car auction\, 55 lots
+LOCATION:Legacy Towing\, 131-01 39th Ave\, Flushing\, NY 11354
+DESCRIPTION:NYC Sheriff vehicle auction\, 55 lots\, 23 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-011427-queens2\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011427-quee
+ ns2.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011427-queens
+ 2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-011527-bronx@nyc-auction-scout
+DTSTAMP:20261230T023800Z
+LAST-MODIFIED:20261230T023800Z
+DTSTART:20270115T150000Z
+DTEND:20270115T170000Z
+SUMMARY:Bronx car auction\, 38 lots
+LOCATION:Five J"s Automotive\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 38 lots\, 7 with no lienholder li
+ sted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-011527-bronx\nCity list: https
+ ://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011527-bronx.p
+ df
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011527-bronx
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
