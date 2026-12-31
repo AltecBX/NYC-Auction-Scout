@@ -34,6 +34,8 @@ Jerry's site for NYC Department of Finance (City Sheriff) vehicle auctions. He u
 - Some rows print "VIN BLOCKED".
 - A lienholder name can wrap onto a second line. The parser joins short all caps lines after a row with " / ".
 - Unsold cars reappear on later lists. Cards flag "Also on ...".
+- File names lie about dates: January 2027 lists came as `auction-010526-bronx.pdf`. `sale_date` uses the date printed in the PDF, then the link text on the city page, and the file name only as a last resort. Never skip a linked list because of its file name.
+- The city posts a second list as `brooklyn2` or "(B)", sometimes with the exact same cars. `borough_of` maps it to the borough and `drop_twins` shows identical lists once. Tests: `python scripts/test_update.py`.
 - Staten Island filenames use 8 digit dates that may not match the auction date, so the date is read from the PDF text first.
 
 ## Auction rules shown on the page (from the city auctions page)

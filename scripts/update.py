@@ -86,22 +86,52 @@ def vin_ok(v):
 
 # ---------- city site ----------
 
-def list_pdfs():
-    html = http(PAGE, binary=True).decode("utf-8", "replace")
-    links = re.findall(r'href="([^"]*/downloads/pdf/auction/auction-[^"]+\.pdf)"', html, re.I)
+def label_date(label):
+    """The date in the city's link text, like "January 5, 2027 - Bronx"."""
+    m = re.search(rf"({MONTHS})\s+(\d{{1,2}}),?\s+(\d{{4}})", label or "", re.I)
+    try:
+        return dt.datetime.strptime(" ".join(m.groups()).title(), "%B %d %Y").date().isoformat() if m else None
+    except ValueError:
+        return None
+
+def parse_page(html):
+    """(id, url, date in the link text or None) for every list the city page links."""
     seen, out = set(), []
-    for href in links:
+    for href, label in re.findall(r'<a\b[^>]*href="([^"]*/downloads/pdf/auction/auction-[^"]+\.pdf)"[^>]*>(.*?)</a>', html, re.I | re.S):
         url = href if href.startswith("http") else BASE + href
         aid = Path(urllib.parse.urlparse(url).path).stem.lower()
         if aid not in seen:
-            seen.add(aid); out.append((aid, url))
+            seen.add(aid); out.append((aid, url, label_date(re.sub(r"<[^>]+>|&nbsp;", " ", label))))
     return out
 
+def list_pdfs():
+    return parse_page(http(PAGE, binary=True).decode("utf-8", "replace"))
+
 def borough_of(aid):
+    """auction-010627-brooklyn2 is the city's second list for Brooklyn that day, not a new borough."""
+    tail = aid.split("-")[-1]
     for k, v in BOROUGHS.items():
-        if aid.endswith(k):
+        if tail.startswith(k):
             return v
-    return aid.split("-")[-1].title()
+    return tail.title()
+
+def sale_date(aid, pdf_date, link_date, today):
+    """The date printed in the PDF wins. The link text steps in when the PDF has none or an old typed year. File
+    names come last: the city named January 2027 lists auction-010526-bronx."""
+    if pdf_date and not (link_date and pdf_date < today <= link_date):
+        return pdf_date
+    return link_date or pdf_date or date_from_id(aid)
+
+def drop_twins(lists):
+    """The city sometimes posts one list twice (A and B with the same cars). Keep the first."""
+    seen, out = set(), []
+    for x in sorted(lists, key=lambda x: x["id"]):
+        k = (x["date"], x["borough"], tuple(sorted(f'{r["n"]} {r["vin"]}' for r in x["rows"])))
+        if k in seen:
+            print(f'  {x["id"]}: same cars as another {x["borough"]} list that day, shown once')
+            continue
+        seen.add(k); out.append(x)
+    return out
 
 def date_from_id(aid):
     m = re.search(r"auction-(\d{6,8})-", aid)
@@ -1025,10 +1055,10 @@ def main():
     today = dt.date.today()
     cutoff = (today - dt.timedelta(days=KEEP_PAST_DAYS)).isoformat()
 
-    sources = [(a.id, None)] if a.pdf else list_pdfs()
+    sources = [(a.id, None, None)] if a.pdf else list_pdfs()
     print(f"{len(sources)} auction PDFs on the city page")
-    for aid, url in sources:
-        if date_from_id(aid) and date_from_id(aid) < cutoff:
+    for aid, url, link_date in sources:
+        if link_date and link_date < cutoff:          # never judge by the file name, its year can be a typo
             continue
         try:
             blob = Path(a.pdf).read_bytes() if a.pdf else http(url, binary=True)
@@ -1046,13 +1076,16 @@ def main():
         if not rows:
             print(f"  {aid}: no vehicle rows found, skipped")
             continue
-        raw[aid] = {"id": aid, "borough": borough_of(aid), "date": meta.get("date") or date_from_id(aid),
+        raw[aid] = {"id": aid, "borough": borough_of(aid), "date": sale_date(aid, meta.get("date"), link_date, today.isoformat()),
                     "time": meta.get("time", ""), "location": meta.get("location", ""), "pdf": url or "",
                     "hash": h, "fetched": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "rows": rows}
         print(f"  {aid}: {len(rows)} lots, {sum(1 for r in rows if not vin_ok(r['vin']))} without a valid VIN, {meta}")
 
     raw = {k: x for k, x in raw.items() if (x.get("date") or "9999") >= cutoff}
-    order = sorted(raw.values(), key=lambda x: (x["borough"] != "Bronx", x["date"] < today.isoformat(), x["date"]))
+    for x in raw.values():
+        x["borough"] = borough_of(x["id"])
+    shown = drop_twins(raw.values())
+    order = sorted(shown, key=lambda x: (x["borough"] != "Bronx", x["date"] < today.isoformat(), x["date"]))
     decode_vins([r["vin"] for x in order for r in x["rows"]], vc)
 
     combos, stats, matched = [], {}, {}
@@ -1071,7 +1104,7 @@ def main():
     print(f"{len(stats)} model groups, {sum(1 for x in stats.values() if not x[1])} with no NHTSA model name")
     if not a.no_history:
         # past listings of each exact VIN, soonest upcoming sale first, Bronx first on a shared day
-        up = sorted((x for x in raw.values() if x["date"] >= today.isoformat()),
+        up = sorted((x for x in shown if x["date"] >= today.isoformat()),
                     key=lambda x: (x["date"], x["borough"] != "Bronx"))
         cars = [(r["vin"], vc.get(r["vin"], {}).get("Make", ""), vc.get(r["vin"], {}).get("Model", ""))
                 for x in up for r in x["rows"] if vin_ok(r["vin"])]
@@ -1083,20 +1116,20 @@ def main():
         photos_for(list(dict.fromkeys(combos)), pc)
 
     auctions = []
-    for x in sorted(raw.values(), key=lambda x: (x["date"], x["borough"])):
+    for x in sorted(shown, key=lambda x: (x["date"], x["borough"], x["id"])):
         meta = {k: v for k, v in x.items() if k not in ("rows", "hash")}
         auctions.append({**meta, "cars": [build_car(r, vc, mc, pc, nc, matched, hc, bs, vs) for r in x["rows"]]})
     seen = {}
     for x in auctions:
         for c in x["cars"]:
             if vin_ok(c["vin"]):
-                seen.setdefault(c["vin"], []).append((x["date"], x["borough"], c["n"]))
+                seen.setdefault(c["vin"], []).append((x["date"], x["borough"], c["n"], x["id"]))
     for x in auctions:
         for c in x["cars"]:
-            other = [o for o in seen.get(c["vin"], []) if (o[0], o[1]) != (x["date"], x["borough"])]
+            other = [o for o in seen.get(c["vin"], []) if o[3] != x["id"]]
             if other:
                 c["flags"].append("Also on " + ", ".join(
-                    f'{dt.date.fromisoformat(d).strftime("%-m/%-d")} {b} lot {n}' for d, b, n in other))
+                    f'{dt.date.fromisoformat(d).strftime("%-m/%-d")} {b} lot {n}' for d, b, n, _ in other))
 
     DATA.mkdir(exist_ok=True)
     def dump(p, obj): p.write_text(json.dumps(obj, separators=(",", ":"), sort_keys=p != OUT))
