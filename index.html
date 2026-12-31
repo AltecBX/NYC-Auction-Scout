@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jerry's NYC Auction Scout</title>
-<meta name="description" content="NYC Sheriff vehicle auction lists with every VIN decoded, stock photos, lien flags and NHTSA safety data.">
+<meta name="description" content="NYC Sheriff vehicle auctions with real sold prices, state odometer records, liens, recalls and known problems for every car.">
 <meta name="theme-color" content="#14181d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,49 +23,39 @@
 
 <header class="yard">
   <div class="yard-in">
-    <h1 class="logo">
-      <picture>
-        <source type="image/webp" srcset="assets/logo-480.webp 480w, assets/logo-960.webp 960w" sizes="(min-width: 700px) 420px, 82vw">
+    <div class="topbar">
+      <h1 class="logo"><picture>
+        <source type="image/webp" srcset="assets/logo-480.webp 480w, assets/logo-960.webp 960w" sizes="190px">
         <img src="assets/logo-480.png" width="480" height="160" alt="Jerry's NYC Auction Scout">
-      </picture>
-    </h1>
-    <nav class="rail boros" id="boro" aria-label="Borough"></nav>
-    <nav class="rail dates" id="auc" aria-label="Auction date"></nav>
-    <div class="sale" id="sale" aria-live="polite">
-      <div class="sale-when" id="saleWhen">Loading auction lists</div>
-      <div class="sale-where" id="saleWhere"></div>
-      <div class="sale-acts" id="saleActs"></div>
+      </picture></h1>
+      <button type="button" class="tb" id="btnDays">Compare days</button>
+      <button type="button" class="tb" id="btnGuide">Guide</button>
     </div>
-    <details class="rules">
-      <summary>How these auctions work</summary>
-      <ul>
-        <li>Cash only, paid in full at the winning bid. No cards.</li>
-        <li>No keys. Cars are sold as is, with no warranty and no refunds.</li>
-        <li class="hot">A listed lienholder stays on the car after the sale and can repossess it. Tap the lien on a card for the risk and an underwater check.</li>
-        <li>The Sheriff is not responsible for telling bidders about liens, so the lienholder column may not be complete.</li>
-        <li>Remove the car by 5:00pm or storage runs $20 a day. After 96 hours it's treated as abandoned.</li>
-        <li>You get a Certificate of Sale to take to the DMV for title. The DMV may require a salvage exam.</li>
-      </ul>
-    </details>
-    <details class="rules">
-      <summary>Put sales on my calendar</summary>
-      <p>Subscribe once and every sale shows up on your phone's calendar as soon as the city posts it, usually 2 to 4 weeks ahead. Pick every borough or only the ones you go to.</p>
-      <div class="calsubs" id="calsubs"></div>
-      <p>The Calendar button on a sale adds only that sale. The city lists a start time and no end time, so events show 2 hours as a placeholder.</p>
-    </details>
+    <div id="saleHead">
+      <nav class="rail boros" id="boro" aria-label="Borough"></nav>
+      <nav class="rail dates" id="auc" aria-label="Auction date"></nav>
+      <div class="sale" id="sale" aria-live="polite">
+        <div class="sale-when" id="saleWhen">Loading auction lists</div>
+        <div class="tally" id="tally"></div>
+        <div class="sale-where" id="saleWhere"></div>
+        <div class="sale-acts" id="saleActs"></div>
+      </div>
+    </div>
+    <div class="page-h" id="pageHead" hidden></div>
   </div>
 </header>
 
 <div class="tools" id="tools">
   <div class="tools-in">
-    <nav class="views" id="views" aria-label="What to show"></nav>
     <div class="search">
-      <img src="assets/emblem-128.webp" width="32" height="32" alt="" class="mini">
-      <input type="search" id="q" placeholder="Search lots" aria-label="Search lots" autocomplete="off">
+      <input type="search" id="q" placeholder="Search cars, like 2018+ accord" aria-label="Search cars" autocomplete="off">
       <label class="sort">
         <span class="sr">Sort</span>
         <select id="sort" aria-label="Sort lots">
           <option value="n">Lot order</option>
+          <option value="g">Most under book value</option>
+          <option value="e">Lowest sold price</option>
+          <option value="m">Lowest miles</option>
           <option value="v">Highest book value</option>
           <option value="w">Lowest book value</option>
           <option value="y">Newest first</option>
@@ -79,34 +69,90 @@
   </div>
 </div>
 
-<main class="lots">
+<main class="lots" id="lots">
   <div id="news" aria-live="polite"></div>
   <div id="want"></div>
+  <div id="top"></div>
   <div class="countrow"><p class="count" id="count"></p><div class="mode" id="mode" aria-label="Layout"></div></div>
   <div class="grid" id="list"></div>
 </main>
 
-<footer class="notes">
-  <p>Lists come from the <a href="https://www.nyc.gov/site/finance/vehicles/auctions.page" target="_blank" rel="noopener">NYC Finance auctions page</a> and refresh at 6am and 6pm. <span id="upd"></span></p>
-  <p>Model, trim, engine and safety equipment are decoded from each VIN by NHTSA. When the city's year and the VIN disagree, the card shows the VIN year and says so.</p>
-  <p>Photos are stock exterior shots of the same model from Wikimedia Commons and Wikipedia, not the car on the lot. The exact year is used when one exists. Otherwise the photo is labeled with the year it shows.</p>
-  <p>Safety stars, recalls, complaints and standard equipment are under Safety and details on each card. They cover the whole model year, not this car. Use the Recalls link there to see whether this car's recalls were done. NHTSA often files a model under its own name, shown there too. No data means NHTSA has nothing under that model and year.</p>
-  <p>Vehicle history lists past auction listings of the exact VIN found on AmericaMotors, autousa.pro and BidHistory, checked during each update, soonest sale first. They show the car as it was then, not today. No record found is not a clean history.</p>
-  <p>Book value is the median NADA or Kelley Blue Book value lenders recorded on used cars of the same model and year financed in the last 12 months, from public SEC loan filings. Those are cars dealers sold, at their own miles and condition, not this car. Tap it for the range, a mileage estimate (10,000 to 20,000 a year) and Kelley Blue Book at that mileage.</p>
-  <p>Mileage, color and accident history are not in a VIN. History searches the VIN, which often turns up old Copart or IAA listings with photos and odometer readings.</p>
-  <p>Wanted keeps the cars you are hunting for and shows every match on an upcoming list, grouped by sale day. A dot or a New tag marks lists and matches this phone has not shown you yet.</p>
-  <p>List shows one line per car, tap a line for the full card. Listed before means the same VIN was on the list of a sale that took place in the last 2 weeks. It may have gone unsold or unpaid, the city does not say.</p>
-  <p>Stars, notes, max bids and the Wanted list save on this phone only. They follow the car's VIN, so a car that comes back on a later list keeps them. The last lists you loaded stay available with no signal.</p>
-  <details class="backup">
-    <summary>Back up or move my stars, notes and Wanted list</summary>
-    <p>Copy the backup and keep it in Notes. To restore it, or to move everything to another phone, paste it in the box there and tap Restore.</p>
+<section class="lots soldv" id="soldv" hidden aria-label="Sold prices">
+  <input type="search" id="sq" placeholder="What did it go for? Try 2016+ altima" aria-label="Search sold prices" autocomplete="off">
+  <div id="soldList"></div>
+</section>
+
+<footer class="notes"><p>Lists refresh at 6am and 6pm. <span id="upd"></span></p></footer>
+
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<div class="report" id="report" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rpTitle" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<div id="guideHome" hidden>
+<div class="guide" id="guide">
+  <details id="gDay" open>
+    <summary>What to bring and what happens</summary>
+    <p><b>Bring</b></p>
+    <ul>
+      <li>Cash for the full price plus 8.875% sales tax. No cards, no deposit. It is due as soon as you win. A resale certificate waives the tax.</li>
+      <li>Your ID. Bidders must be 18 or older.</li>
+      <li>A tow lined up. There are no keys, and the car cannot be driven or parked on the street until it is registered.</li>
+      <li>A flashlight, gloves and this phone with the lists loaded. They work with no signal.</li>
+    </ul>
+    <p><b>After you win</b></p>
+    <ul>
+      <li>Remove the car by 5:00pm or storage runs $20 a day. After 96 hours it is treated as abandoned. The yard may charge a tow fee.</li>
+      <li>Keep the Certificate of Sale safe. There are no duplicates.</li>
+      <li>Take to the DMV: form MV-82, the Sheriff's bill of sale with the notice papers, proof of the sale notice, a New York insurance card, your license and the fees.</li>
+      <li>DMV fees run about $181 to $295 for title, plates and a 2 year passenger registration in the city, by weight. The DMV may require a salvage exam.</li>
+    </ul>
+    <p class="src">From <a href="https://www.nyc.gov/site/finance/vehicles/services-vehicle-auctions.page" target="_blank" rel="noopener">NYC Finance</a> and the <a href="https://dmv.ny.gov/registration/register-a-vehicle-bought-at-a-sheriff-or-marshal-auction" target="_blank" rel="noopener">New York DMV</a>.</p>
+  </details>
+  <details id="gRules">
+    <summary>The rules</summary>
+    <ul>
+      <li>Highest bidder wins and the sale is final. Cars are sold as is, no warranty, no refunds.</li>
+      <li class="hot">A listed lienholder stays on the car after the sale and can repossess it.</li>
+      <li>The Sheriff is not responsible for telling bidders about liens, so the lienholder column may not be complete.</li>
+      <li>You are not responsible for the last owner's parking tickets. You cannot buy back your own car.</li>
+      <li>Owners can pay and take a car back before the sale, so some lots will not be there. The Sheriff can refuse a bid or cancel a sale.</li>
+    </ul>
+  </details>
+  <details id="gCal">
+    <summary>Put sales on my calendar</summary>
+    <p>Subscribe once and every sale shows up on your phone's calendar as soon as the city posts it, usually 2 to 4 weeks ahead.</p>
+    <div class="calsubs" id="calsubs"></div>
+    <p>The Calendar button on a sale adds only that sale. The city lists a start time and no end time, so events show 2 hours as a placeholder.</p>
+  </details>
+  <details id="gData">
+    <summary>Where the numbers come from</summary>
+    <p><b>Similar sold.</b> The middle half of the 20 most similar cars sold at these auctions, by model, year, body, miles and lien, from the city's <a href="https://data.cityofnewyork.us/d/qmh3-uvgq" target="_blank" rel="noopener">Scofftow file</a>. Tested on 1,425 sales, each priced only from sales before it: about half landed inside the range, a quarter under it and a quarter over.</p>
+    <p><b>Miles.</b> The last odometer reading at a <a href="https://data.ny.gov/d/vezn-fmmk" target="_blank" rel="noopener">New York State inspection</a>, by VIN. The car has more on it now. No miles means the state has no reading, often a car from another state.</p>
+    <p><b>Color.</b> From the state registration, or from what officers wrote on city tickets for that plate and make. It can be wrong or out of date.</p>
+    <p><b>Owner paid.</b> The city's file shows the owner paid, so expect the car to be pulled from the sale.</p>
+    <p><b>Book value.</b> The median NADA or Kelley Blue Book value lenders recorded on used cars of the same model and year financed in the last 12 months, from public SEC loan filings. Those are cars dealers sold, not this car.</p>
+    <p><b>Worth a look.</b> No lien listed, a real odometer on file, no warning in the records checked, and similar cars sold here for well under the low end of book value. Nobody has looked at the car.</p>
+    <p><b>Known problems and recalls.</b> From NHTSA, for the whole model year. NHTSA often files a model under its own name.</p>
+    <p><b>Past listings.</b> The exact VIN on AmericaMotors, autousa.pro and BidHistory, checked soonest sale first. No record found is not a clean history.</p>
+    <p><b>Specs.</b> Decoded from each VIN by NHTSA. When the city's year and the VIN disagree, the VIN year shows with a note.</p>
+    <p><b>Photos.</b> Stock shots of the same model from Wikimedia Commons and Wikipedia, never the car on the lot.</p>
+    <p><b>Weather.</b> National Weather Service forecast for the yard at the start time, up to a week out.</p>
+    <p><b>Lists.</b> From the <a href="https://www.nyc.gov/site/finance/vehicles/auctions.page" target="_blank" rel="noopener">NYC Finance auctions page</a>.</p>
+  </details>
+  <details class="backup" id="gBack">
+    <summary>Back up or move my cars and Wanted list</summary>
+    <p>Stars, notes, max bids, checklists and the Wanted list save on this phone only. They follow the VIN, so a car that comes back on a later list keeps them. Copy the backup and keep it in Notes. To restore it, or move to another phone, paste it in the box there and tap Restore.</p>
     <button type="button" id="bkCopy">Copy backup</button>
     <textarea id="bkIn" rows="3" placeholder="Paste a backup here" aria-label="Paste a backup here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <button type="button" id="bkLoad">Restore</button>
     <p id="bkMsg" aria-live="polite"></p>
   </details>
-</footer>
+</div>
+</div>
 
+<script src="report.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
