@@ -6,7 +6,8 @@ Run: python scripts/update.py            (normal daily run)
      python scripts/update.py --names-check   (print every saved lot whose NHTSA names differ from its decode)
      HISTORY_MINUTES=20 caps the VIN history checks per run (scripts/history.py), --no-history skips them.
 """
-import argparse, datetime as dt, hashlib, io, json, os, re, sys, time
+import argparse, datetime as dt, hashlib, io, json, os, re, sys, time, traceback
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -17,6 +18,10 @@ import view_check  # noqa: E402
 import history  # noqa: E402
 import balances  # noqa: E402
 import calfeed  # noqa: E402
+import known  # noqa: E402
+import nydata  # noqa: E402
+import sold  # noqa: E402
+import weather  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -30,6 +35,11 @@ HIST_CACHE = DATA / "history_cache.json"
 BAL_STATS = DATA / "balance_stats.json"
 VAL_STATS = DATA / "value_stats.json"
 RAW = DATA / "raw.json"
+NY_CACHE = DATA / "ny_cache.json"          # inspections, registrations and tickets for the cars on the lists now
+SALES_LOG = DATA / "sales_log.json"        # every car listed since Oct 2026 and how it ended
+PLACES = DATA / "places.json"              # forecast address of each yard
+# read by the site after the lists: per car records, per model problems and recalls, every known sale price
+CARS_OUT, MODELS_OUT, SOLD_OUT = DATA / "cars.json", DATA / "models.json", DATA / "sold.json"
 
 PAGE = "https://www.nyc.gov/site/finance/vehicles/auctions.page"
 BASE = "https://www.nyc.gov"
@@ -475,14 +485,14 @@ def stats_key(d, names):
     same = [nm_tokens(n) for n in names] == [nm_tokens(d["Model"])]
     return k if same else k + "|" + ("+".join(names) or "none")
 
-def model_stats(d, names, cache):
+def model_stats(d, names, cache, detail):
     """Model year recall and complaint counts. Recalls are filed under yet other names (F-150, 330I), so the
     decoded name is asked too and results are merged by campaign and complaint number."""
     make, model, year = d["Make"], d["Model"], d["ModelYear"]
     k = stats_key(d, names)
     hit = cache.get(k)
     today = dt.date.today()
-    if hit and (today - dt.date.fromisoformat(hit["at"])).days < MODEL_TTL_DAYS:
+    if hit and k in detail and (today - dt.date.fromisoformat(hit["at"])).days < MODEL_TTL_DAYS:
         return hit
     rec, comp = {}, {}
     try:
@@ -498,6 +508,7 @@ def model_stats(d, names, cache):
         print("  NHTSA lookup failed", k, e)
         return hit
     rec, comp = list(rec.values()), list(comp.values())
+    detail[k] = {"rec": known.recalls(rec), "prob": known.problems(comp), "c": len(comp), "at": today.isoformat()}
     areas = {}
     for c in comp:
         for p in (c.get("components") or "").split(","):
@@ -1005,6 +1016,7 @@ def build_car(r, vc, mc, pc, nc, matched, hc, bs=None, vs=None):
         names = matched.get(v, [])
         k = stats_key(d, names)
         s = mc.get(k)
+        car["sk"] = k
         if names and k != f'{mk}|{d["Model"]}|{d["ModelYear"]}':
             car["nhtsaAs"] = ", ".join(names[:3]) + (f" and {len(names) - 3} more" if len(names) > 3 else "")
         # NHTSA has no model by this name that year: zero counts would only mean nothing was looked up
@@ -1019,6 +1031,88 @@ def build_car(r, vc, mc, pc, nc, matched, hc, bs=None, vs=None):
     car = {k: v for k, v in car.items() if v not in ("", None, [])}
     car.setdefault("lien", ""); car.setdefault("flags", [])
     return car
+
+# ---------- New York records and sale prices ----------
+
+SCAN = ("mi", "miAt", "color", "hire", "fail", "odd")      # small enough for every row on the list
+
+def log_car(d, r):
+    """The parts of a car the sale log compares."""
+    return {"y": int(d["ModelYear"]) if d.get("ModelYear", "").isdigit() else r["year"], "mk": make_name(d["Make"]) if d.get("Make") else "",
+            "md": d.get("Model", ""), "tr": d.get("Trim", ""), "body": body_short(d.get("BodyClass", ""))}
+
+def ny_records(shown, auctions, vc, today):
+    """Real odometers, colors, who already got the car back, what cars sold for. Adds to the cars in auctions and
+    writes data/cars.json and data/sold.json."""
+    ny, log = load(NY_CACHE, {}), load(SALES_LOG, {})
+    rows = {(x["id"], r["n"]): r for x in shown for r in x["rows"]}
+    nydata.refresh([(r["vin"], r["plate"], r["st"]) for r in rows.values()], ny, today)
+    plates = {(r["plate"], r["st"]) for r in rows.values() if nydata.PLATE_RX.match(r["plate"] or "") and r["st"]} | sold.open_plates(log, today)
+    try:
+        cs = nydata.cases(sorted(plates))
+    except Exception as e:
+        print(f"  Scofftow file not reached ({e}), saved outcomes kept"); cs = {}
+    recs = {}
+    for x in sorted(shown, key=lambda x: x["date"]):
+        for r in x["rows"]:
+            case = nydata.case_for(cs.get((r["plate"], r["st"])), x["date"])
+            old = next((k for k, e in log.items() if e["vin"] == r["vin"] and any(l[2] == x["id"] for l in e["lists"])), None) if not case else None
+            f = nydata.facts(r["vin"], r["plate"], r["st"], r["make"], ny) if vin_ok(r["vin"]) else {}
+            recs[x["id"], r["n"]] = f
+            if old or not vin_ok(r["vin"]):
+                continue
+            tmp = f'{r["vin"]}|{x["id"]}'                    # logged before its case was on file
+            if case and tmp in log:
+                was = log.pop(tmp)
+                log.setdefault(case["id"], was)
+            sold.listed(log, x, r, {**log_car(vc.get(r["vin"]) or {}, r), "mi": f.get("mi")}, case)
+    for (p, st), mine in cs.items():
+        by = {c["id"]: c for c in mine}
+        for k in by.keys() & log.keys():
+            sold.settle(log[k], by[k])
+    done, by_vin = sold.sales(log), {}
+    for k, e in log.items():
+        by_vin.setdefault(e["vin"], []).append((k, e))
+    cars = {}
+    for a in auctions:
+        for c in a["cars"]:
+            r, f = rows[a["id"], c["n"]], recs[a["id"], c["n"]]
+            c.update({k: f[k] for k in SCAN if k in f})
+            mine = next(((k, e) for k, e in by_vin.get(c["vin"], []) if any(l[2] == a["id"] for l in e["lists"])), None)
+            ends = {}
+            if mine:
+                k, e = mine
+                if e.get("tow"):
+                    c["tow"] = e["tow"]
+                here, final = a["date"], e.get("at")
+                if final and final[2] == a["id"] and here < today.isoformat():
+                    c["sold"] = e.get("amt", 0)                          # 0: sold, price not posted yet
+                elif final and e.get("amt") and final[2] != a["id"]:
+                    c["later" if final[0] > here else "before"] = [final[0], final[1], e["amt"]]
+                elif e.get("st") in sold.GONE:
+                    c["gone"] = [sold.GONE[e["st"]], e.get("paid", "")]
+                elif e.get("st") in sold.BAD:
+                    c["flags"].append(f'City file marks this car: {e["st"]}')
+            past = sorted({tuple(l[:2]) for _, e in by_vin.get(c["vin"], []) for l in e["lists"] if l[2] != a["id"] and l[0] < a["date"]})
+            if past:
+                ends["lists"] = past
+                c["again"] = len(past)
+            est = sold.estimate({**log_car(vc.get(r["vin"]) or {}, r), "mi": f.get("mi"), "lien": bool(c.get("lien")), "vin": c["vin"]}, done, today,
+                                mine and mine[0])
+            if est:
+                c["est"] = est["q"]
+                ends["cmp"] = est["ids"]
+            full = {**{k: v for k, v in f.items() if k not in SCAN}, **ends}
+            if full:
+                cars[f'{a["id"]}-{c["n"]}'] = full
+    lean = lambda o: json.dumps(o, separators=(",", ":"))
+    CARS_OUT.write_text(lean(cars))
+    SOLD_OUT.write_text(lean({"updated": today.isoformat(), "rows": sold.public(done)}))
+    NY_CACHE.write_text(json.dumps(ny, separators=(",", ":"), sort_keys=True))
+    SALES_LOG.write_text(json.dumps(log, separators=(",", ":"), sort_keys=True))
+    n = sum(1 for a in auctions for c in a["cars"])
+    print(f'{len(done)} sale prices on file, {sum(1 for a in auctions for c in a["cars"] if c.get("mi"))} of {n} lots with a real odometer, '
+          f'{sum(1 for a in auctions for c in a["cars"] if c.get("est"))} with similar sales')
 
 def main():
     ap = argparse.ArgumentParser()
@@ -1052,6 +1146,7 @@ def main():
     vc, mc = load(VIN_CACHE, {}), load(MODEL_CACHE, {})
     pc, nc, nn = load(PHOTO_CACHE, {}), load(NCAP_CACHE, {}), load(NAMES_CACHE, {})
     hc, bs, vs = load(HIST_CACHE, {}), load(BAL_STATS, {}), load(VAL_STATS, {})
+    detail = load(MODELS_OUT, {})
     today = dt.date.today()
     cutoff = (today - dt.timedelta(days=KEEP_PAST_DAYS)).isoformat()
 
@@ -1098,8 +1193,9 @@ def main():
                 b, dr = body_short(d.get("BodyClass", "")), DRIVE.get(d.get("DriveType", ""), "")
                 stats.setdefault(stats_key(d, names), (d, names, b, dr))
                 combos.append((int(d["ModelYear"]), make_name(d["Make"]), d["Model"], b))
+    with ThreadPoolExecutor(5) as pool:                     # NHTSA takes about 3 seconds a model, most of it waiting
+        list(pool.map(lambda x: model_stats(x[0], x[1], mc, detail), stats.values()))
     for d, names, b, dr in stats.values():
-        model_stats(d, names, mc)
         ncap(d, names, b, dr, nc)
     print(f"{len(stats)} model groups, {sum(1 for x in stats.values() if not x[1])} with no NHTSA model name")
     if not a.no_history:
@@ -1131,11 +1227,19 @@ def main():
                 c["flags"].append("Also on " + ", ".join(
                     f'{dt.date.fromisoformat(d).strftime("%-m/%-d")} {b} lot {n}' for d, b, n, _ in other))
 
+    try:                                              # extras must never cost an auction update
+        ny_records(shown, auctions, vc, today)
+    except Exception as e:
+        traceback.print_exc(); print("New York records stopped:", e)
+    places = load(PLACES, {})
+    weather.add(auctions, places)
+
     DATA.mkdir(exist_ok=True)
     def dump(p, obj): p.write_text(json.dumps(obj, separators=(",", ":"), sort_keys=p != OUT))
     dump(OUT, {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "auctions": auctions})
     dump(RAW, raw); dump(VIN_CACHE, vc); dump(MODEL_CACHE, mc); dump(PHOTO_CACHE, pc); dump(NCAP_CACHE, nc); dump(NAMES_CACHE, nn)
-    dump(HIST_CACHE, hc)
+    dump(HIST_CACHE, hc); dump(PLACES, places)
+    dump(MODELS_OUT, {k: detail[k] for k in stats if k in detail})
     try:                                              # calendar files must never cost an auction update
         calfeed.write(auctions, DATA / "cal")
     except Exception as e:

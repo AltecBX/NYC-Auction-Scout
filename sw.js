@@ -1,7 +1,7 @@
 // Offline copy for the yard. Network first, so a fresh page and fresh lists always win when there is signal.
 // With no signal, or none within 5 seconds, the last copy this phone loaded is used. Photos and fonts are not kept.
 const CACHE = "scout-v1";
-const SHELL = ["./", "styles.css", "app.js", "manifest.webmanifest", "assets/emblem-128.webp", "assets/logo-480.webp",
+const SHELL = ["./", "styles.css", "app.js", "report.js", "manifest.webmanifest", "assets/emblem-128.webp", "assets/logo-480.webp",
   "assets/logo-960.webp", "assets/favicon.svg", "assets/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

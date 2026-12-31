@@ -1,5 +1,4 @@
-// Jerry's NYC Auction Scout. Reads data/auctions.json written by scripts/update.py.
-const $ = id => document.getElementById(id);
+// Jerry's NYC Auction Scout. Reads data/auctions.json written by scripts/update.py. The car report is in report.js.
 const pad = n => String(n).padStart(2, "0");
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -26,17 +25,24 @@ const ICON = {
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
-  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>',
+  right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 12v7h12v-7"/></svg>',
+  gavel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l6 6M7.5 7.5l6 6M9 4l-3.5 3.5M17 12l-3.5 3.5M11.5 11.5L4 19M13 20h8"/></svg>',
+  find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  want: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h8l8.5 8.5-8 8L4 12z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>',
 };
 
 let DATA = { auctions: [] };
-const st = { view: "sale", q: "", sort: "n", filter: "all", body: "all", where: "all", boro: get("boro", "Bronx"), auc: null, want: null };
+const st = { view: "sale", q: "", sort: "n", filter: "all", body: "all", where: "all", sq: "", boro: get("boro", "Bronx"), auc: null, want: null };
+const usd = n => "$" + n.toLocaleString("en-US");
 let saved = get("notes", {});            // stars, notes, max bids and lien check numbers, on this phone only
 let wanted = get("wanted", []);          // cars Jerry is hunting for, kept as saved searches
 if (!Array.isArray(wanted)) wanted = [];
 const modes = get("modes", {});          // List or Cards, remembered per view
-const modeOf = () => modes[st.view] || (st.view === "sale" ? "cards" : "list");
-const opened = new Set();                // list rows opened into full cards
+const modeOf = () => modes[st.view] || "list";
 let BY = new Map();                      // lot key to { a, c }
 let newSales = new Set(), newWant = new Set(), wantVisited = false, offline = false;
 const LIST = { items: [], i: 0, grouped: false };
@@ -49,6 +55,8 @@ const noteKey = (a, c) => VIN_RX.test(c.vin || "") ? "v:" + c.vin : lotKey(a, c)
 const rec = (a, c) => saved[noteKey(a, c)] || {};
 const recW = (a, c) => saved[noteKey(a, c)] || (saved[noteKey(a, c)] = {});
 const isFav = (a, c) => !!rec(a, c).s;
+const isMine = (a, c) => isFav(a, c) || money(rec(a, c).m) != null;      // My cars: starred, or with a max bid
+function toggleStar(a, c) { const o = recW(a, c); o.s = !o.s; put("notes", saved); keep(); renderTabs(wantHits()); }
 let asked = false;
 function keep() {                        // ask the browser not to clear this site's storage, once there is something to lose
   if (asked || !navigator.storage || !navigator.storage.persist) return;
@@ -79,6 +87,7 @@ function prep() {
     c._w = core.join(" ").toLowerCase() + " " + core.map(sq).join(" ");
     c._h = c._w + " " + [c.n, c.vin, c.plate, c.lien].join(" ").toLowerCase();
     c._y = c.year || c.listYear || 0;
+    c._gap = gapOf(a, c);
     if (VIN_RX.test(c.vin || "")) {
       c._re = first[c.vin] != null && first[c.vin] < a.date && first[c.vin] < today;   // same VIN was on the list of a sale that already took place
       if (first[c.vin] == null) first[c.vin] = a.date;
@@ -154,41 +163,90 @@ function seg(el, items, cur, pick, html) {
 
 function saleList() { return DATA.auctions.filter(a => a.borough === st.boro); }
 function currentSale() { return DATA.auctions.find(a => a.id === st.auc); }
-function favCount() { let n = 0; for (const a of DATA.auctions) for (const c of a.cars) if (isFav(a, c)) n++; return n; }
-function setView(v) { st.view = v; st.want = null; resetFilters(); opened.clear(); render(true); }
+function mineCount() { let n = 0; for (const a of DATA.auctions) if (a.date >= today) for (const c of a.cars) if (isMine(a, c)) n++; return n; }
+
+// Worth a look: no lien listed, a real odometer on file, no warning in any record checked, and similar cars sold here
+// for less than the low end of book value even at the high end. The gap is how much less.
+function gapOf(a, c) {
+  if (a.date < today || c.lien || c.gone || !c.est || !c.val || !c.mi || c.odd || c.fail || c.hire || ((c.history || {}).flags || []).length || (c.flags || []).length) return 0;
+  return Math.max(0, round100(c.val.p25) - c.est[2]);
+}
+const picksOf = P => P.filter(x => x.c._gap >= 1000).sort((p, q) => q.c._gap - p.c._gap);
+function setView(v) { st.view = v; st.want = null; resetFilters(); render(true); }
 function goSale(id) {
   const A = DATA.auctions.find(a => a.id === id);
   if (!A) return;
   st.boro = A.borough; st.auc = A.id; st.view = "sale"; st.q = ""; $("q").value = "";
-  resetFilters(); opened.clear(); sawSales([id]); render(true);
+  resetFilters(); sawSales([id]); render(true);
 }
 
 function renderHeader() {
+  const on = st.view === "sale";
+  $("saleHead").hidden = !on;
+  $("pageHead").hidden = on;
+  if (!on) {
+    const [t, s] = { all: ["Search every sale", "Every upcoming car in every borough"], want: ["Wanted", "The cars you are hunting for, on any list"],
+      mine: ["My cars", "Starred or with a max bid, in the order they sell"], sold: ["Sold prices", "What cars really went for at these auctions"] }[st.view];
+    $("pageHead").innerHTML = `<h2>${t}</h2><p>${s}</p>`;
+    return;
+  }
   const boros = [...new Set(DATA.auctions.map(a => a.borough))].sort((a, b) => (a !== "Bronx") - (b !== "Bronx") || a.localeCompare(b));
   seg($("boro"), boros.map(b => ({ v: b, label: b })), st.boro, v => {
-    st.boro = v; st.auc = null; st.view = "sale"; resetFilters(); opened.clear(); put("boro", v); render(true);
+    st.boro = v; st.auc = null; resetFilters(); put("boro", v); render(true);
   });
   const list = saleList();
   if (!st.auc || !list.some(a => a.id === st.auc)) st.auc = (list.find(a => a.date >= today) || list[list.length - 1]).id;
-  const A = currentSale();
+  const A = currentSale(), d = parse(A.date);
   seg($("auc"), list.map(a => {
     const d = parse(a.date);
-    return { v: a.id, cls: (a.date < today ? "past" : "") + (newSales.has(a.id) ? " new" : ""), html:
-      `<span class="dw">${a.date === today ? "Today" : DOW[d.getDay()]}</span><span class="dn">${d.getDate()}</span><span class="dl">${a.cars.length} lots</span>` };
-  }), st.view === "sale" ? st.auc : null, v => { st.auc = v; st.view = "sale"; resetFilters(); opened.clear(); sawSales([v]); render(true); }, true);
-  const d = parse(A.date);
-  $("saleWhen").textContent = `${A.borough}, ${DOWL[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}${A.time ? " at " + A.time : ""}`;
+    return { v: a.id, cls: (a.date < today ? "past" : "") + (newSales.has(a.id) ? " new" : ""), aria: `${shortDate(a)}, ${a.cars.length} lots`, html:
+      `<span class="dw">${a.date === today ? "Today" : DOW[d.getDay()]}</span><span class="dn">${d.getDate()}</span><span class="dl">${MON[d.getMonth()]}, ${a.cars.length}</span>` };
+  }), st.auc, v => { st.auc = v; resetFilters(); sawSales([v]); render(true); }, true);
+  $("saleWhen").textContent = `${DOWL[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}${A.time ? " at " + A.time : ""}`;
   $("saleWhere").textContent = A.location || "";
-  const clear = A.cars.filter(c => !c.lien).length;
-  const acts = [];
+  const clear = A.cars.filter(c => !c.lien).length, gone = A.cars.filter(c => c.gone).length, acts = [];
   if (A.location) acts.push(`<a class="btn btn-light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(A.location)}">${ICON.pin}Directions</a>`);
-  if (A.pdf) acts.push(`<a class="btn btn-ghost" target="_blank" rel="noopener" href="${esc(A.pdf)}">${ICON.doc}City list</a>`);
   if (A.date >= today) acts.push(`<a class="btn btn-ghost" href="data/cal/${esc(A.id)}.ics">${ICON.cal}Calendar</a>`);
-  $("saleActs").innerHTML = acts.join("") +
-    `<div class="tally"><span><b>${A.cars.length}</b> lots</span><span class="ok"><b>${clear}</b> no lien</span><span>${dayWord(A)}</span></div>`;
-  const rail = $("auc"), on = rail.querySelector('[aria-pressed="true"]');
-  if (on && (on.offsetLeft + on.offsetWidth > rail.scrollLeft + rail.clientWidth || on.offsetLeft < rail.scrollLeft))
-    rail.scrollLeft = on.offsetLeft - 16;
+  if (A.pdf) acts.push(`<a class="btn btn-ghost" target="_blank" rel="noopener" href="${esc(A.pdf)}">${ICON.doc}City list</a>`);
+  $("saleActs").innerHTML = acts.join("");
+  $("tally").innerHTML = `<span class="day">${dayWord(A)}</span><span><b>${A.cars.length}</b> lots</span><span class="ok"><b>${clear}</b> no lien</span>${gone ? `<span><b>${gone}</b> owner paid</span>` : ""}
+    ${A.wx && A.date >= today ? `<span class="wx"><b>${A.wx.t}°</b> ${esc(A.wx.s)}${A.wx.p >= 20 ? `, ${A.wx.p}% rain or snow` : ""} at start</span>` : ""}`;
+  const rail = $("auc"), sel = rail.querySelector('[aria-pressed="true"]');
+  if (sel && (sel.offsetLeft + sel.offsetWidth > rail.scrollLeft + rail.clientWidth || sel.offsetLeft < rail.scrollLeft)) rail.scrollLeft = sel.offsetLeft - 16;
+}
+
+// The strip above a list: how a past sale went, or the cars worth a look first.
+function renderTop(P) {
+  const el = $("top"), A = currentSale();
+  el.innerHTML = "";
+  if (st.q.trim() || st.filter !== "all" || st.body !== "all" || st.where !== "all" || !["sale", "all"].includes(st.view)) return;
+  if (st.view === "sale" && A.date < today) {
+    const sold = A.cars.filter(c => c.sold > 0).map(c => c.sold), un = A.cars.filter(c => c.sold === 0).length;
+    el.innerHTML = `<div class="panel"><h3>How this sale went</h3>${sold.length ? `<div class="stats"><div><b>${sold.length}</b><span>prices posted</span></div><div><b>${usd(nice50(quant(sold, .5)))}</b><span>middle price</span></div><div><b>${usd(Math.max(...sold))}</b><span>highest</span></div></div>` : ""}
+      <p class="why">${sold.length ? `${un ? `${un} more sold with no price posted yet. ` : ""}Prices are the gross amounts in the city's file.` : "The city posts prices about a week after the sale. They show up here on their own."}</p></div>`;
+    return;
+  }
+  const ps = picksOf(P).slice(0, 10);
+  if (ps.length < 2) return;
+  el.innerHTML = `<div class="picks"><h3>Worth a look first</h3><p class="why">No lien listed, real miles on file, no warning in the records checked. Ranked by how far similar sales here fell under book value.</p>
+    <div class="rail">${ps.map(({ a, c }) => `<button type="button" class="pick" data-open="${esc(lotKey(a, c))}">
+      <span class="pimg">${c.photo ? `<img src="${esc(c.photo.img)}" alt="" loading="lazy" decoding="async">` : `<img class="noimg" src="assets/emblem-128.webp" alt="">`}<span class="rlot">${c.n}</span></span>
+      <span class="pt1">${carName(c)}</span><span class="r2">${st.view === "all" ? `${esc(a.borough)} ${shortDate(a)}` : `${kmi(c)}${c.color ? " · " + c.color : ""}`}</span>
+      <span class="rp">${priceBits(c)}</span></button>`).join("")}</div></div>`;
+}
+const nice50 = n => Math.round(n / 50) * 50;
+const range = e => `${usd(e[0])} to ${usd(e[2])}`;
+const kmi = c => `${c.mi >= 1000 ? Math.round(c.mi / 1000) + "k" : c.mi} mi${+c.miAt.slice(0, 4) < now.getFullYear() ? ` in ${c.miAt.slice(0, 4)}` : ""}`;
+
+// Every sale day side by side, to decide which one is worth the day off.
+function openDays() {
+  const up = DATA.auctions.filter(a => a.date >= today), want = wantHits();
+  openSheet("Compare sale days", `<p class="why">Tap a day to open its list. Worth a look means no lien listed, real miles on file, no warning in the records checked, and similar cars sold well under book value.</p>
+    <div class="days">${up.map(a => {
+      const w = want.filter(x => x.a === a).length, m = a.cars.filter(c => isMine(a, c)).length, p = a.cars.filter(c => c._gap >= 1000).length;
+      return `<button type="button" class="dayrow" data-go="${esc(a.id)}"><span class="d1"><b>${shortDate(a)}</b><span>${esc(a.borough)}${a.time ? ", " + esc(a.time) : ""}</span>${a.wx ? `<span class="why">${a.wx.t}° ${esc(a.wx.s)}</span>` : ""}</span>
+        <span class="d2"><span><b>${a.cars.length}</b>lots</span><span><b>${a.cars.filter(c => !c.lien).length}</b>no lien</span><span><b>${p}</b>worth a look</span><span class="${w ? "hit" : ""}"><b>${w}</b>wanted</span><span class="${m ? "hit" : ""}"><b>${m}</b>mine</span></span></button>`;
+    }).join("")}</div>`);
 }
 
 // Calendar feeds a phone can subscribe to, written by scripts/calfeed.py on every update.
@@ -201,15 +259,10 @@ function renderCalSubs() {
 
 function resetFilters() { st.filter = "all"; st.body = "all"; st.where = "all"; }
 
-function renderViews(W) {
-  const upcoming = DATA.auctions.filter(a => a.date >= today);
-  const total = upcoming.reduce((n, a) => n + a.cars.length, 0);
-  seg($("views"), [
-    { v: "sale", html: `This sale` },
-    { v: "all", html: `All sales <b>${total}</b>` },
-    { v: "want", html: `Wanted <b>${W.length}</b>${newWant.size && !wantVisited ? '<i class="dot"></i>' : ""}` },
-    { v: "fav", html: `${ICON.star}<b>${favCount()}</b>`, aria: "Favorites" },
-  ], st.view, setView, true);
+function renderTabs(W) {
+  const dot = v => v === "sale" ? newSales.size : v === "want" ? newWant.size && !wantVisited : 0, mine = mineCount();
+  seg($("tabs"), [["sale", "Sales", "gavel"], ["all", "Search", "find"], ["want", "Wanted", "want"], ["mine", "My cars", "star"], ["sold", "Prices", "tag"]]
+    .map(([v, t, i]) => ({ v, html: `<span class="ti">${ICON[i]}${dot(v) ? '<i class="dot"></i>' : ""}</span><span>${t}${v === "want" && W.length ? ` <b>${W.length}</b>` : v === "mine" && mine ? ` <b>${mine}</b>` : ""}</span>` })), st.view, setView, true);
   $("sort").querySelector('option[value="n"]').textContent = st.view === "sale" ? "Lot order" : "Sale date";
 }
 
@@ -220,11 +273,15 @@ function pool() {
   const out = [];
   for (const a of DATA.auctions) {
     if (st.view === "all" && a.date < today) continue;
-    for (const c of a.cars) if (st.view === "all" || isFav(a, c)) out.push({ a, c });
+    for (const c of a.cars) if (st.view === "all" || isMine(a, c)) out.push({ a, c });
   }
   return out;
 }
 
+const FILTERS = {
+  clear: x => !x.c.lien, lien: x => !!x.c.lien, hist: x => hasHist(x.c), nolease: x => !isLease(x.c), star: x => isMine(x.a, x.c), again: x => x.c._re,
+  look: x => x.c._gap >= 1000, u1: x => !!x.c.est && x.c.est[1] < 1000, u3: x => !!x.c.est && x.c.est[1] < 3000, low: x => x.c.mi > 0 && x.c.mi < 100000, here: x => !x.c.gone,
+};
 function renderChips(P) {
   const el = $("chips");
   el.innerHTML = "";
@@ -237,7 +294,11 @@ function renderChips(P) {
   const flip = f => () => { st.filter = st.filter === f ? "all" : f; render(); };
   const sep = () => { const s = document.createElement("span"); s.className = "sep"; el.appendChild(s); };
   add("No lien", P.filter(x => !x.c.lien).length, st.filter === "clear", flip("clear"));
-  if (st.view === "sale") add("Starred", P.filter(x => isFav(x.a, x.c)).length, st.filter === "star", flip("star"));
+  if (st.view === "sale") { const n = P.filter(x => isMine(x.a, x.c)).length; if (n) add("My cars", n, st.filter === "star", flip("star")); }
+  for (const [id, label] of [["look", "Worth a look"], ["u1", "Sells under $1,000"], ["u3", "Sells under $3,000"], ["low", "Under 100k miles"]]) {
+    const n = P.filter(x => FILTERS[id](x)).length;
+    if (n) add(label, n, st.filter === id, flip(id));
+  }
   add("Has lien", P.filter(x => x.c.lien).length, st.filter === "lien", flip("lien"));
   const nl = P.filter(x => !isLease(x.c)).length;
   if (nl < P.length) add("No lease", nl, st.filter === "nolease", flip("nolease"));
@@ -245,6 +306,8 @@ function renderChips(P) {
   if (nh) add("History found", nh, st.filter === "hist", flip("hist"));
   const nr = P.filter(x => x.c._re).length;
   if (nr) add("Listed before", nr, st.filter === "again", flip("again"));
+  const ng = P.filter(x => x.c.gone).length;
+  if (ng) add("Hide owner paid", P.length - ng, st.filter === "here", flip("here"));
   if (st.view !== "sale") {
     const boros = Object.entries(P.reduce((m, x) => (m[x.a.borough] = (m[x.a.borough] || 0) + 1, m), {}));
     if (boros.length > 1) {
@@ -261,7 +324,6 @@ function renderChips(P) {
 function starsHTML(n) {
   return `<span class="stars" aria-label="${n} of 5 stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
 }
-
 // Vehicle history: past listings of this exact VIN found by scripts/history.py during the update run
 const fmtD = iso => { const d = parse(iso); return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 const HIST = {
@@ -318,17 +380,16 @@ function histHTML(c) {
       <a href="https://vehicles.autousa.pro/search/?vin=${esc(c.vin)}" target="_blank" rel="noopener">autousa.pro</a>
       <a href="https://www.google.com/search?q=%22${esc(c.vin)}%22" target="_blank" rel="noopener">Google</a>
       <a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener">NICB</a></div></div>` : "";
-  return `<details class="hist"><summary><span>Vehicle history</span>${histChip(h)}</summary><div class="hin">
+  return `<div class="hin"><div>${histChip(h)}</div>
     ${flags ? `<ul class="hflags">${flags}</ul>` : ""}
     <p class="hnote">${esc(msg)}</p>
     ${(h.ev || []).map(evHTML).join("")}${linkOnly}
     ${srcs ? `<ul class="hsrc">${srcs}</ul>` : ""}
-    ${manual}</div></details>`;
+    ${manual}</div>`;
 }
-
 // Value. Book value: the median NADA or Kelley Blue Book value lenders recorded on used cars of this make, model and
-// year financed in the last 12 months (SEC loan filings, scripts/balances.py). One line on the card; tap for the range,
-// estimated miles (10,000 to 20,000 a year, or from a dated reading in Vehicle history) and KBB at those miles.
+// year financed in the last 12 months (SEC loan filings, scripts/balances.py). Miles today are estimated from the latest
+// dated reading (state inspection or past listing) plus 10,000 to 20,000 a year, or from age alone.
 const round1k = n => Math.round(n / 1000) * 1000;
 const round100 = n => Math.round(n / 100) * 100;
 const fmtN = n => n.toLocaleString("en-US");
@@ -336,7 +397,8 @@ const ymLabel = ym => `${MON[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 function milesEst(c) {
   const ev = ((c.history || {}).ev || []).filter(e => e.miles > 0);
   const dated = ev.filter(e => (e.dates || []).length)
-    .map(e => ({ miles: e.miles, date: e.dates[e.dates.length - 1] })).sort((p, q) => (p.date < q.date ? 1 : -1))[0];
+    .map(e => ({ miles: e.miles, date: e.dates[e.dates.length - 1] }))
+    .concat(c.mi && !c.odd ? [{ miles: c.mi, date: c.miAt }] : []).sort((p, q) => (p.date < q.date ? 1 : -1))[0];
   if (dated) {
     const yrs = Math.max(0, (now - parse(dated.date)) / 3.156e10);
     return { lo: round1k(dated.miles + yrs * 10000), hi: round1k(dated.miles + yrs * 20000),
@@ -357,21 +419,6 @@ function kbbURL(c, miles) {
   if (/^(silverado|sierra)$/.test(m) && /1500/.test(c.trim || "")) m += " 1500";
   return `https://www.kbb.com/${kbbSlug(c.make)}/${kbbSlug(m)}/${c.year}/styles/?intent=trade-in-sell&mileage=${miles}`;
 }
-function valueHTML(c) {
-  if (!c.model) return "";
-  const v = c.val, m = milesEst(c), mid = m && round1k((m.lo + m.hi) / 2), url = m && kbbURL(c, mid);
-  const what = `a used ${c.year} ${esc(c.make)} ${esc(c.model)}`;
-  const about = v
-    ? `<p><b>${usd(round100(v.p25))} to ${usd(round100(v.p75))}</b> for the middle half. NADA or Kelley Blue Book value lenders recorded on ${fmtN(v.n)} loans for ${what}, ${ymLabel(v.from)} to ${ymLabel(v.to)}, from public SEC loan filings.</p>
-       <p class="why">Cars dealers sold, at their own miles and condition, any trim. Not this car: no keys, sold as is.</p>`
-    : `<p class="why">Fewer than 10 loans for ${what} in public SEC loan filings from the last 12 months.</p>`;
-  return `<details class="valx"><summary><span class="k">Book value</span>${v ? `<b>${usd(round100(v.p50))}</b>` : `<span class="none">No data</span>`}</summary>
-    <div class="valin">${about}
-      ${m ? `<div class="vr"><span class="k">Miles, estimate</span><b>${m.lo === m.hi ? `At least ${fmtN(m.lo)}` : `${fmtN(m.lo)} to ${fmtN(m.hi)}`}</b><span class="why">${esc(m.why)}</span></div>` : ""}
-      ${url ? `<a class="kbb" href="${esc(url)}" target="_blank" rel="noopener">KBB value at ${fmtN(mid)} miles</a>` : ""}
-    </div></details>`;
-}
-
 // Lien heads up. The payoff is private, so the card explains the risk and does the underwater math with Jerry's numbers.
 // Lease names checked Oct 2026: Toyota Lease Trust, Honda Lease Trust and its trustee HVT Inc, Hyundai Lease Titling
 // Trust, Nissan Infiniti LT, VW Credit Leasing, Ford Credit's CAB East, CAB West and HTD Leasing, Chrysler Capital's
@@ -389,11 +436,8 @@ const money = s => {
   const m = String(s || "").replace(/[$,\s]/g, "").match(/^(\d+(?:\.\d+)?)(k)?$/i);
   return m ? Math.round(parseFloat(m[1]) * (m[2] ? 1000 : 1)) : null;
 };
-const usd = n => "$" + n.toLocaleString("en-US");
-
-
-function lienMath(o, bal) {
-  const v = money(o.v), b = money(o.m), x = money(o.x) || 0;
+function lienMath(o, bal, base) {
+  const v = money(o.v) ?? base, b = money(o.m), x = money(o.x) || 0;
   if (v == null || b == null) return "Enter the car's value and your max bid to see the most the lien can be before you lose money.";
   const room = v - b - x;
   if (room <= 0) return `Underwater before any lien: ${usd(b + x)} in for a ${usd(v)} car.`;
@@ -417,131 +461,101 @@ function balHTML(c, k) {
     <p class="why">Typical for this lender, model and year, not this car's payoff: the public data has no VINs. Filed as ${esc(b.name)}.</p></div>`;
 }
 
-function lienHTML(a, c) {
-  if (!c.lien) return `<div class="lienbar c">${ICON.check}<span>No lienholder listed</span></div>`;
-  const k = lienKind(c.lien), o = rec(a, c);
-  const fld = (f, label, ph) => `<label><span>${label}</span><input inputmode="decimal" autocomplete="off" data-f="${f}" value="${esc(o[f] || "")}" placeholder="${ph}"></label>`;
-  const q = encodeURIComponent([c.year || c.listYear, c.make || c.listMake, c.model, c.trim, "value"].filter(Boolean).join(" "));
-  const est = c.model && milesEst(c), kbb = est && kbbURL(c, round1k((est.lo + est.hi) / 2));
-  return `<details class="lienx"><summary class="lienbar l">${ICON.lock}<span>Lien held by <b>${esc(c.lien)}</b>${k ? ` <em>${k[1]}</em>` : ""}</span></summary>
-    <div class="lienin">
-      ${k ? `<p class="lk">${esc(k[2])}</p>` : ""}
-      <p>You buy it subject to this lien. The lienholder can repossess it from you, and the Sheriff does not tell bidders about liens.</p>
-      <p>The amount owed is private. Lenders give a payoff only to the borrower or someone the borrower authorizes in writing, so it cannot be looked up before the sale.</p>
-      ${balHTML(c, k)}
-      <div class="calc"><div class="k">Underwater check, your numbers</div>
-        <div class="row3">${fld("v", "Car value", "$")}${fld("m", "Max bid", "$")}${fld("x", "Other costs", "Reg, key")}</div>
-        <p class="out">${esc(lienMath(o, c.bal))}</p>
-        <a class="val" href="${esc(kbb || `https://www.google.com/search?q=${q}`)}" target="_blank" rel="noopener">${kbb ? "KBB value" : "Look up value"}</a>
-      </div>
-    </div></details>`;
-}
-
 const carName = c => c.model ? `${c.year} ${esc(c.make)} ${esc(c.model)}` : `${esc(c.listYear || "")} ${esc(c.listMake || "Vehicle")}`;
 
 // One sale's header in a list that covers several sales: tap to open the sale, or put it on the calendar.
 function groupHTML(a, n) {
-  const what = st.view === "want" ? plural(n, "match", "matches") : st.view === "fav" ? `${n} starred` : plural(n, "lot");
+  const mine = st.view === "mine", what = st.view === "want" ? plural(n, "match", "matches") : plural(n, mine ? "car" : "lot");
+  let run = "";
+  if (mine) {                            // the money for the day: win one, or win them all
+    const bids = LIST.items.filter(x => !x.g && x.a === a && !x.c.gone).map(x => ({ b: money(rec(x.a, x.c).m), r: rec(x.a, x.c).r })), open = bids.filter(x => x.b != null && x.r !== "l");
+    if (a.date >= today) run = open.length ? `<div class="run"><span>Cash for the top one <b>${usd(cash(Math.max(...open.map(x => x.b))))}</b></span>${open.length > 1 ? `<span>To win all ${open.length} <b>${usd(open.reduce((s, x) => s + cash(x.b), 0))}</b></span>` : ""}<button type="button" data-guide="gDay">What to bring</button></div>`
+      : `<div class="run"><span>Set a max bid on each car to see the cash to bring.</span><button type="button" data-guide="gDay">What to bring</button></div>`;
+  }
   return `<div class="grp${a.date < today ? " past" : ""}">
     <button type="button" class="grp-go" data-go="${esc(a.id)}">
       <span class="g1"><b>${esc(a.borough)}</b> ${shortDate(a)}${a.time ? ", " + esc(a.time) : ""}${newSales.has(a.id) ? ' <i class="tag new">New list</i>' : ""}</span>
-      <span class="g2">${dayWord(a)}, ${what}</span></button>
+      <span class="g2">${dayWord(a)}, ${what}${a.wx && a.date >= today ? `, ${a.wx.t}° ${esc(a.wx.s)}` : ""}</span></button>
     ${a.date >= today ? `<a class="grp-cal" href="data/cal/${esc(a.id)}.ics" aria-label="Add ${esc(a.borough)} ${shortDate(a)} to calendar">${ICON.cal}</a>` : ""}
-  </div>`;
+  </div>${run}`;
 }
 
-// Compact row for scanning: thumbnail, name, book value, lien state. Tap to open the full card in place.
-function row({ a, c }) {
-  const o = rec(a, c), k = lotKey(a, c), ph = c.photo, yr = c.year || c.listYear, max = money(o.m);
-  const sub = [LIST.grouped || st.view === "sale" ? "" : `${a.borough} ${shortDate(a)}`, c.body, c.drive, yr ? ageOf(yr) : ""].filter(Boolean);
-  const h = c.history || {}, bad = (h.flags || []).some(f => f.lvl === "bad");
-  const tags = [
-    c.lien ? `<span class="tag l">${isLease(c) ? "Lease" : "Lien"}, ${esc(c.lien.split(" / ")[0])}</span>` : `<span class="tag c">No lien</span>`,
-    newWant.has(k) ? `<span class="tag new">New</span>` : "",
-    hasHist(c) ? `<span class="tag ${bad ? "bad" : "warn"}">History</span>` : "",
-    c._re ? `<span class="tag">Listed before</span>` : "",
+const tagsOf = (a, c) => {
+  const h = c.history || {}, bad = (h.flags || []).some(f => f.lvl === "bad"), oc = outcome(a, c), o = rec(a, c);
+  return [
+    o.r === "w" ? `<span class="tag new">You won</span>` : "",
+    oc && oc[0] ? `<span class="tag ${oc[0] === "gone" ? "warn" : "sold"}">${esc(oc[0] === "gone" ? (c.gone[0] === "paid" ? "Owner paid" : "Released") : oc[1])}</span>` : "",
+    c.lien ? `<span class="tag l">${isLease(c) ? "Lease" : "Lien"}, ${esc(c.lien.split(" / ")[0])}</span>` : `<span class="tag c">No lien listed</span>`,
+    newWant.has(lotKey(a, c)) ? `<span class="tag new">New</span>` : "",
+    c.odd ? `<span class="tag bad">Odometer conflict</span>` : "",
+    c.fail ? `<span class="tag warn">Failed inspection</span>` : "",
+    c.hire ? `<span class="tag warn">Was for hire</span>` : "",
+    hasHist(c) ? `<span class="tag ${bad ? "bad" : "warn"}">Past listing</span>` : "",
+    c._re || c.again ? `<span class="tag">Listed before</span>` : "",
   ].join("");
-  const mine = [max != null ? `Max ${usd(max)}` : "", o.t].filter(Boolean).join(", ");
-  return `<article class="car row${c.lien ? " lien" : ""}" data-k="${esc(k)}">
-    <button type="button" class="rowmain" aria-expanded="false">
+};
+const priceBits = c => `${c.est ? `<span><small>Similar sold</small><b>${range(c.est)}</b></span>` : ""}${c.val ? `<span><small>Book</small><b>${usd(round100(c.val.p50))}</b></span>` : ""}`;
+const mineLine = (a, c) => { const o = rec(a, c), m = money(o.m); return [m != null ? `Max ${usd(m)}, bring ${usd(cash(m))}` : "", o.h && money(o.h) != null ? `went for ${usd(money(o.h))}` : "", o.t].filter(Boolean).join(", "); };
+const saleTag = a => LIST.grouped || st.view === "sale" ? "" : `${a.borough} ${shortDate(a)}`;
+
+// Compact row for scanning. Tap to open the car report.
+function row({ a, c }) {
+  const o = rec(a, c), ph = c.photo, sub = [saleTag(a), c.mi ? kmi(c) : "", c.body, c.drive, c.color].filter(Boolean), mine = mineLine(a, c);
+  return `<article class="car row${c.lien ? " lien" : ""}${c.gone ? " dim" : ""}" data-k="${esc(lotKey(a, c))}">
+    <button type="button" class="rowmain" data-open="${esc(lotKey(a, c))}">
       <span class="thumb">${ph ? `<img src="${esc(ph.img)}" alt="" loading="lazy" decoding="async">` : `<img class="noimg" src="assets/emblem-128.webp" alt="">`}<span class="rlot">${c.n}</span></span>
       <span class="rtxt">
         <span class="rname">${carName(c)}</span>
         ${sub.length ? `<span class="r2">${sub.map(esc).join(" · ")}</span>` : ""}
-        <span class="r3">${tags}</span>
+        <span class="r3">${tagsOf(a, c)}</span>
+        ${c.est || c.val ? `<span class="rp">${priceBits(c)}</span>` : ""}
         ${mine ? `<span class="r4">${esc(mine)}</span>` : ""}
       </span>
     </button>
-    <span class="rside">
-      <button class="star" type="button" aria-pressed="${!!o.s}" aria-label="Favorite lot ${c.n}">${ICON.star}</button>
-      ${c.val ? `<span class="rval">${usd(round100(c.val.p50))}<small>book</small></span>` : ""}
-    </span>
+    <button class="star" type="button" aria-pressed="${!!o.s}" aria-label="Save lot ${c.n}">${ICON.star}</button>
   </article>`;
 }
 
-function card({ a, c }, canShut) {
-  const s = rec(a, c);
-  const yr = c.year || c.listYear;
-  const name = carName(c);
-  const ph = c.photo;
+// Photo card. Everything deeper than a glance is in the report.
+function card({ a, c }) {
+  const s = rec(a, c), ph = c.photo, k = lotKey(a, c), yr = c.year || c.listYear;
   const shot = ph
     ? `<img src="${esc(ph.img)}" alt="Stock photo of a ${esc(c.make)} ${esc(c.model)}" loading="lazy" decoding="async">
        <div class="cap">${!ph.y ? "Stock photo of this model, year may differ" : ph.y === c.year ? "Stock photo" : `Stock photo of a ${ph.y}, closest year found`}</div>`
     : `<div class="nophoto"><img src="assets/emblem-128.webp" alt=""><span>No stock photo yet</span></div>`;
-  const specs = [c.body, c.engine, c.drive, yr ? `${ageOf(yr)} old` : ""].filter(Boolean);
-  const safety = !c.model ? "" : `<div class="safety">
-      <div><div class="v">${c.stars ? starsHTML(c.stars) : "Not rated"}</div><div class="k">NHTSA crash rating</div></div>
-      <div><div class="v">${c.recalls ?? "No data"}</div><div class="k">Recalls</div></div>
-      <div><div class="v">${c.complaints ?? "No data"}</div><div class="k">Complaints</div></div></div>`;
-  const feats = c.features || [];
-  const kv = [
-    ["Trim", c.trim], ["Transmission", c.trans], ["Power", c.hp ? `${c.hp} hp` : ""], ["Seats", c.seats],
-    ["Built in", c.plant], ["Plate", c.plate], ["VIN", c.vin ? `<span class="vin">${esc(c.vin)}</span>` : ""],
-    ["Crash, fire", c.crashFire ? `${esc(c.crashFire)} complaints` : ""], ["Most complaints", c.topComplaints],
-    ["Stars for", c.starsFor], ["NHTSA files as", c.nhtsaAs],
-  ].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${k === "VIN" ? v : esc(v)}</dd>`).join("");
-  const ok = c.vin && c.vin.length === 17 && c.model;
-  const links = ok ? `<div class="links">
-      <a href="https://www.google.com/search?q=%22${c.vin}%22" target="_blank" rel="noopener">History</a>
-      <a href="https://www.nhtsa.gov/recalls?vin=${c.vin}" target="_blank" rel="noopener">Recalls</a>
-      <a href="https://www.nicb.org/vincheck" target="_blank" rel="noopener">NICB</a></div>` : "";
-  const credit = ph ? `<p class="credit">Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.by || "Wikimedia Commons")}</a>${ph.lic ? `, ${esc(ph.lic)}` : ""}</p>` : "";
-  const sale = st.view === "sale" || LIST.grouped ? "" :
-    `<button class="salebadge${a.date < today ? " past" : ""}" type="button" data-go="${esc(a.id)}">${ICON.cal}<span><b>${esc(a.borough)}</b> ${shortDate(a)}${a.time ? ", " + esc(a.time) : ""}${a.date < today ? ", sale passed" : ""}</span></button>`;
-  return `<article class="car${c.lien ? " lien" : ""}${canShut ? " open" : ""}" data-k="${esc(lotKey(a, c))}">
-    <div class="shot">
+  const specs = [saleTag(a), c.mi ? kmi(c) : "", c.body, c.engine, c.drive, c.color, yr ? `${ageOf(yr)} old` : ""].filter(Boolean);
+  return `<article class="car${c.lien ? " lien" : ""}${c.gone ? " dim" : ""}" data-k="${esc(k)}">
+    <div class="shot" data-open="${esc(k)}">
       <div class="lotno"><small>Lot</small>${c.n}</div>
-      ${canShut ? `<button class="shut top" type="button" aria-label="Close lot ${c.n}">${ICON.up}</button>` : ""}
-      <button class="star" type="button" aria-pressed="${!!s.s}" aria-label="Favorite lot ${c.n}">${ICON.star}</button>
+      <button class="star" type="button" aria-pressed="${!!s.s}" aria-label="Save lot ${c.n}">${ICON.star}</button>
       ${shot}
     </div>
     <div class="body">
-      ${sale}
-      <div class="title-row"><h2 class="title">${name}</h2>${c.trim ? `<div class="trim">${esc(c.trim)}</div>` : ""}</div>
-      ${specs.length ? `<div class="specs">${specs.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      ${(c.flags || []).map(f => `<div class="flag">${esc(f)}</div>`).join("")}
-      ${valueHTML(c)}
-      ${lienHTML(a, c)}
-      ${histHTML(c)}
-      <details class="more"><summary>Safety and details</summary>
-        <div class="morein">${safety}
-        ${feats.length ? `<div class="feats">${feats.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}</div>
-        <dl class="kv">${kv}</dl>${links}${credit}
-      </details>
+      <button type="button" class="cardmain" data-open="${esc(k)}">
+        <span class="title">${carName(c)}</span>${c.trim ? `<span class="trim">${esc(c.trim)}</span>` : ""}
+        ${specs.length ? `<span class="specs">${specs.map(x => `<span>${esc(x)}</span>`).join("")}</span>` : ""}
+        <span class="r3">${tagsOf(a, c)}</span>
+        ${c.est || c.val ? `<span class="rp">${priceBits(c)}</span>` : ""}
+        <span class="full">Full report${ICON.right}</span></button>
       <div class="note">
         <label class="mx"><span class="sr">Max bid for lot ${c.n}</span>
           <input data-f="m" inputmode="decimal" autocomplete="off" value="${esc(s.m || "")}" placeholder="Max bid $"></label>
         <label class="nt"><span class="sr">Notes for lot ${c.n}</span>
           <input data-f="t" value="${esc(s.t || "")}" placeholder="Condition, notes" enterkeyhint="done"></label>
       </div>
-      ${canShut ? `<button class="shut end" type="button">Close</button>` : ""}
     </div>
   </article>`;
 }
 
 // The list paints in steps, so All sales (1,000 lots and up) opens fast on a phone.
 const STEP = 40;
-const itemHTML = x => x.g ? groupHTML(x.g, x.n) : modeOf() === "cards" ? card(x, false) : opened.has(lotKey(x.a, x.c)) ? card(x, true) : row(x);
+const itemHTML = x => x.g ? groupHTML(x.g, x.n) : modeOf() === "cards" ? card(x) : row(x);
+function refresh(k) {                     // repaint one car after its report changed something
+  const x = BY.get(k);
+  if (!x || !DATA.auctions.length) return;
+  renderTabs(wantHits());
+  for (const el of $("list").querySelectorAll("article[data-k]")) if (el.dataset.k === k) { el.insertAdjacentHTML("afterend", itemHTML(x)); el.remove(); break; }
+}
 const io = "IntersectionObserver" in window
   ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { rootMargin: "1400px 0px" }) : null;
 function more() {
@@ -563,7 +577,7 @@ function renderNews() {
     parts.push(`<button type="button" class="nw" data-view="want"><b>${plural(newWant.size, "new match", "new matches")}</b> for your Wanted list</button>`);
   for (const a of up.slice(0, 4))
     parts.push(`<button type="button" class="nw" data-go="${esc(a.id)}"><b>New list</b> ${esc(a.borough)} ${shortDate(a)}, ${a.cars.length} lots</button>`);
-  if (up.length > 4) parts.push(`<p class="nwmore">And ${plural(up.length - 4, "more new list")}, marked with a dot on the dates above.</p>`);
+  if (up.length > 4) parts.push(`<p class="nwmore">And ${plural(up.length - 4, "more new list")}, marked with a dot on the dates.</p>`);
   if (up.length) parts.push(`<button type="button" class="nwx" data-seen="1">Mark seen</button>`);
   $("news").innerHTML = parts.join("");
 }
@@ -597,22 +611,52 @@ function renderWant() {
   if (had) $("wq").focus();
 }
 
+// Sold prices: every known hammer price, searchable.
+let SOLDN = 40;
+function renderSold() {
+  const el = $("soldList");
+  if (!EX.sold) { el.innerHTML = `<div class="panel">${waiting("sold")}</div>`; return; }
+  for (const r of EX.sold) if (!r._w) {
+    const core = [r[S.y], r[S.mk], r[S.md], r[S.tr], r[S.body]];
+    r._w = core.join(" ").toLowerCase() + " " + core.map(sq).join(" "); r._h = r._w + " " + r[S.boro].toLowerCase(); r._y = r[S.y];
+  }
+  const q = st.sq.trim(), f = q ? matcher(q, true) : null, R = f ? EX.sold.filter(f) : EX.sold, a = R.map(r => r[S.amt]);
+  const kind = [["No lien", 0], ["With a lien", 1]].map(([t, l]) => [t, R.filter(r => r[S.lien] === l).map(r => r[S.amt])]).filter(k => k[1].length >= 5);
+  let top = "";
+  if (!q) {
+    const by = {};
+    for (const r of EX.sold) (by[`${r[S.mk]} ${r[S.md]}`] = by[`${r[S.mk]} ${r[S.md]}`] || []).push(r[S.amt]);
+    top = `<div class="panel"><h3>Most sold</h3><div class="models">${Object.entries(by).sort((p, q) => q[1].length - p[1].length).slice(0, 14)
+      .map(([m, xs]) => `<button type="button" data-sq="${esc(m.toLowerCase())}"><b>${esc(m)}</b><span>${xs.length} sold, middle ${usd(nice50(quant(xs, .5)))}</span></button>`).join("")}</div></div>`;
+  }
+  const span = R.length ? [R[R.length - 1][S.date], R[0][S.date]] : null;
+  el.innerHTML = R.length ? `<div class="panel"><div class="stats"><div><b>${fmtN(R.length)}</b><span>sold</span></div><div><b>${usd(nice50(quant(a, .5)))}</b><span>middle price</span></div><div><b>${usd(nice50(quant(a, .25)))} to ${usd(nice50(quant(a, .75)))}</b><span>middle half</span></div></div>
+      ${q && R.length > 3 ? `<div class="k">Price by model year</div>${soldChart(R)}` : ""}
+      ${kind.length === 2 ? `<p>${kind.map(([t, xs]) => `${t}: middle <b>${usd(nice50(quant(xs, .5)))}</b> (${xs.length})`).join(". ")}.</p>` : ""}
+      <p class="src">Gross amounts from the city's Scofftow file, sales from ${fmtD(span[0])} to ${fmtD(span[1])}. New prices post about a week after a sale.</p></div>${top}
+      <div class="panel"><h3>${q ? "Every match" : "Latest"}</h3><div class="soldlist">${R.slice(0, SOLDN).map(soldRow).join("")}</div>${R.length > SOLDN ? `<button type="button" class="moreb" data-more="1">Show more</button>` : ""}</div>`
+    : `<div class="empty">Nothing like that has sold here since ${EX.sold.length ? fmtD(EX.sold[EX.sold.length - 1][S.date]) : "the log began"}.</div>`;
+}
+function extraReady(k) {
+  if (!DATA.auctions.length) return;
+  if (k === "sold" && st.view === "sold") renderSold();
+  if (CUR) paintReport(false);
+}
+
 function render(scrollTop) {
   if (!DATA.auctions.length) { $("saleWhen").textContent = "No auction lists are posted right now."; return; }
   if (!DATA.auctions.some(a => a.borough === st.boro)) st.boro = DATA.auctions.some(a => a.borough === "Bronx") ? "Bronx" : DATA.auctions[0].borough;
   renderHeader();
   const W = wantHits();
-  renderViews(W);
+  renderTabs(W);
+  const sold = st.view === "sold";
+  $("tools").hidden = $("lots").hidden = sold; $("soldv").hidden = !sold;
+  if (sold) { renderSold(); if (scrollTop) window.scrollTo({ top: 0 }); return; }
   const P = pool();
   renderChips(P);
   const hitQ = st.q.trim() ? matcher(st.q, true) : null;
   const r = P.filter(({ a, c }) => {
-    if (st.filter === "clear" && c.lien) return false;
-    if (st.filter === "lien" && !c.lien) return false;
-    if (st.filter === "hist" && !hasHist(c)) return false;
-    if (st.filter === "nolease" && isLease(c)) return false;
-    if (st.filter === "star" && !isFav(a, c)) return false;
-    if (st.filter === "again" && !c._re) return false;
+    if (st.filter !== "all" && !FILTERS[st.filter]({ a, c })) return false;
     if (st.body !== "all" && c.body !== st.body) return false;
     if (st.where !== "all" && a.borough !== st.where) return false;
     if (hitQ && !hitQ(c)) return false;
@@ -625,6 +669,9 @@ function render(scrollTop) {
     n: bySale,
     v: (p, q) => (val(q.c) || 0) - (val(p.c) || 0) || bySale(p, q),
     w: (p, q) => big(val(p.c)) - big(val(q.c)) || bySale(p, q),
+    e: (p, q) => big((p.c.est || [])[1]) - big((q.c.est || [])[1]) || bySale(p, q),
+    g: (p, q) => q.c._gap - p.c._gap || bySale(p, q),
+    m: (p, q) => big(p.c.mi) - big(q.c.mi) || bySale(p, q),
     y: (p, q) => (q.c.year || 0) - (p.c.year || 0) || bySale(p, q),
     s: (p, q) => (q.c.stars || 0) - (p.c.stars || 0) || big(p.c.complaints) - big(q.c.complaints) || bySale(p, q),
     c: (p, q) => big(p.c.complaints) - big(q.c.complaints) || bySale(p, q),
@@ -646,69 +693,69 @@ function render(scrollTop) {
     : st.view === "want" ? (wanted.length ? `${plural(r.length, "match", "matches")} across ${plural(sales, "sale")}` : "")
     : `${plural(r.length, "lot")} across ${plural(sales, "sale")}${st.view === "all" ? ", upcoming only" : ""}`;
   seg($("mode"), [{ v: "list", label: "List" }, { v: "cards", label: "Cards" }], modeOf(), v => {
-    modes[st.view] = v; put("modes", modes); opened.clear(); render();
+    modes[st.view] = v; put("modes", modes); render();
   });
   renderNews();
+  renderTop(P);
   renderWant();
   const el = $("list");
-  el.className = "grid " + modeOf();
+  el.className = "grid " + modeOf() + (st.view === "mine" ? " mine" : "");
   el.innerHTML = "";
   if (r.length) more();
   else el.innerHTML = `<div class="empty">${
-    st.view === "fav" && !P.length ? "Tap the star on any car to save it here. Favorites from every borough and date show up together, grouped by sale day."
+    st.view === "mine" && !P.length ? "Star a car or give it a max bid and it lands here, grouped by sale day in lot order, with the cash to bring."
     : st.view === "want" && !wanted.length ? "Add the cars you are hunting for. When one shows up on any list it appears here under its sale day, so you know which day to take off."
     : st.view === "want" && !P.length ? "None of your cars are on an upcoming list right now. Lists refresh at 6am and 6pm."
     : "No lots match these filters."}</div>`;
   if (st.view === "want") { seenWant(W); wantVisited = true; }
-  if (scrollTop && window.scrollY > $("tools").offsetTop) window.scrollTo({ top: $("tools").offsetTop });
+  if (scrollTop) window.scrollTo({ top: 0 });
 }
-
 $("q").addEventListener("input", e => {
   st.q = e.target.value;
   // nothing in this sale, so look across every sale
-  if (st.view === "sale" && st.q.trim().length > 2 && !currentSale().cars.some(matcher(st.q, true))) { st.view = "all"; opened.clear(); }
+  if (st.view === "sale" && st.q.trim().length > 2 && !currentSale().cars.some(matcher(st.q, true))) { st.view = "all"; }
   render();
 });
 $("sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
 
-function swap(el, html) { el.insertAdjacentHTML("afterend", html); const n = el.nextElementSibling; el.remove(); return n; }
 $("list").addEventListener("click", e => {
-  const go = e.target.closest("[data-go]");
+  const go = e.target.closest("[data-go]"), gd = e.target.closest("[data-guide]");
   if (go) { goSale(go.dataset.go); return; }
+  if (gd) { openGuide(gd.dataset.guide); return; }
   const art = e.target.closest("article[data-k]");
   if (!art) return;
-  const k = art.dataset.k, x = BY.get(k);
-  const b = e.target.closest(".star");
+  const x = BY.get(art.dataset.k), b = e.target.closest(".star");
   if (b) {
-    const o = recW(x.a, x.c); o.s = !o.s; put("notes", saved); keep();
-    b.setAttribute("aria-pressed", String(o.s));
-    if (st.view === "fav" || st.filter === "star") render(); else { renderViews(wantHits()); renderChips(pool()); }
+    toggleStar(x.a, x.c); b.setAttribute("aria-pressed", String(isFav(x.a, x.c)));
+    if (st.view === "mine" || st.filter === "star") render(); else renderChips(pool());
     return;
   }
-  if (e.target.closest(".shut")) {
-    opened.delete(k);
-    const n = swap(art, row(x)), top = n.getBoundingClientRect().top, bar = $("tools").getBoundingClientRect().bottom;
-    if (top < bar) window.scrollBy(0, top - bar - 8);
-    return;
-  }
-  if (art.classList.contains("row")) { opened.add(k); swap(art, card(x, true)); }
+  const o = e.target.closest("[data-open]");
+  if (o) openCar(o.dataset.open, "push");
 });
+$("top").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openCar(o.dataset.open, "push"); });
 $("list").addEventListener("input", e => {
   const f = e.target.dataset.f, art = e.target.closest("article[data-k]");
   if (!f || !art) return;
   const x = BY.get(art.dataset.k), o = recW(x.a, x.c);
-  o[f] = e.target.value; put("notes", saved);
-  if (f === "m") for (const i of art.querySelectorAll('input[data-f="m"]')) if (i !== e.target) i.value = e.target.value;
-  const out = art.querySelector(".calc .out");
-  if (out) out.textContent = lienMath(o, x.c.bal);
+  o[f] = e.target.value; put("notes", saved); keep();
 });
-$("list").addEventListener("error", e => {
-  if (e.target.tagName !== "IMG") return;
-  if (e.target.closest(".thumb")) { if (!e.target.classList.contains("noimg")) { e.target.className = "noimg"; e.target.src = "assets/emblem-128.webp"; } return; }
-  if (!e.target.closest(".shot")) return;
-  e.target.closest(".shot").insertAdjacentHTML("beforeend", '<div class="nophoto"><img src="assets/emblem-128.webp" alt=""><span>Photo unavailable</span></div>');
-  e.target.remove();
+document.addEventListener("error", e => {       // a photo that will not load, or no signal
+  const im = e.target;
+  if (im.tagName !== "IMG" || im.classList.contains("noimg") || !im.closest(".thumb,.pimg,.shot")) return;
+  if (im.closest(".shot")) { im.closest(".shot").insertAdjacentHTML("beforeend", '<div class="nophoto"><img class="noimg" src="assets/emblem-128.webp" alt=""><span>Photo unavailable</span></div>'); im.remove(); return; }
+  im.className = "noimg"; im.src = "assets/emblem-128.webp";
 }, true);
+$("btnDays").addEventListener("click", openDays);
+$("btnGuide").addEventListener("click", () => openGuide());
+$("sq").addEventListener("input", e => { st.sq = e.target.value; SOLDN = 40; renderSold(); });
+$("soldList").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sq) { st.sq = $("sq").value = b.dataset.sq; SOLDN = 40; renderSold(); window.scrollTo({ top: 0 }); }
+  else if (b.dataset.more) { SOLDN += 60; renderSold(); }
+});
+
 $("news").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -734,7 +781,7 @@ $("want").addEventListener("submit", e => {
 });
 
 // Backup: stars, notes, max bids and the Wanted list as one piece of text, to keep somewhere safe or move to another phone.
-const FIELDS = ["t", "v", "b", "x", "m"];
+const FIELDS = ["t", "v", "b", "x", "m", "k", "r", "h"];
 $("bkCopy").addEventListener("click", async () => {
   const cars = Object.values(saved).filter(o => o && (o.s || o.t || o.m)).length;
   const text = JSON.stringify({ app: "auction-scout", v: 1, notes: saved, wanted });
@@ -770,18 +817,27 @@ $("bkLoad").addEventListener("click", () => {
   $("bkMsg").textContent = `Restored ${plural(n, "saved car")} and ${plural(w, "Wanted car")}. Anything already on this phone was kept.`;
 });
 
-// #sale=<id> opens one sale (calendar events link here), #wanted and #favorites open those views
-function route() {
+// #sale=<id> opens one sale (calendar events link here), #car=<id>-<lot> one car report, #wanted, #mycars and #prices those tabs
+function route(first) {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h === "favorites") st.view = "fav";
+  if (h.startsWith("car=")) {
+    const k = h.slice(4), x = BY.get(k);
+    if (first && x) { st.boro = x.a.borough; st.auc = x.a.id; st.view = "sale"; }
+    if (!first) { if (!CUR || lotKey(CUR.a, CUR.c) !== k) openCar(k); return false; }
+    return true;
+  }
+  if (CUR) { shutCar(); if (!h) return false; }
+  if (h === "favorites" || h === "mycars") st.view = "mine";
   else if (h === "wanted") st.view = "want";
+  else if (h === "prices") st.view = "sold";
   else if (h.startsWith("sale=")) {
     const A = DATA.auctions.find(a => a.id === h.slice(5));
     if (A) { st.boro = A.borough; st.auc = A.id; st.view = "sale"; sawSales([A.id]); }
   } else return false;
   return true;
 }
-window.addEventListener("hashchange", () => { if (DATA.auctions.length && route()) { opened.clear(); render(true); } });
+window.addEventListener("hashchange", () => { if (DATA.auctions.length && route(false)) render(true); });
+window.addEventListener("popstate", () => { if (CUR && !location.hash.startsWith("#car=")) shutCar(); });
 
 const stamp = iso => new Date(iso).toLocaleString([], { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 fetch(`data/auctions.json?t=${Date.now()}`, { cache: "no-store" })
@@ -790,11 +846,13 @@ fetch(`data/auctions.json?t=${Date.now()}`, { cache: "no-store" })
     DATA = d;
     DATA.auctions.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || a.id.localeCompare(b.id));
     if (d.updated) $("upd").textContent = "Last checked " + stamp(d.updated) + ".";
-    prep(); migrate(); news(); route();
+    prep(); migrate(); news(); route(true);
     if (DATA.auctions.length) renderCalSubs();
     render();
+    if (location.hash.startsWith("#car=")) openCar(decodeURIComponent(location.hash.slice(5)));
+    loadExtra();
   })
-  .catch(e => { console.error(e); $("saleWhen").textContent = "Couldn't load the auction lists. Pull down to try again."; });
+  .catch(e => { console.error(e); $("saleHead").hidden = false; $("saleWhen").textContent = "Couldn't load the auction lists. Pull down to try again."; });
 
 // Offline copy for the yard: sw.js keeps the last page and lists this phone loaded, and always tries the network first.
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
