@@ -76,6 +76,40 @@ URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-122826-bronx
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:auction-010526-bronx@nyc-auction-scout
+DTSTAMP:20261231T131000Z
+LAST-MODIFIED:20261231T131000Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Bronx car auction\, 85 lots
+LOCATION:Five J's Automotive\, 4825 Baldwin Street\, Bronx\, NY 10465
+DESCRIPTION:NYC Sheriff vehicle auction\, 85 lots\, 45 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010526-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010526-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010526-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-010726-bronx@nyc-auction-scout
+DTSTAMP:20261231T131000Z
+LAST-MODIFIED:20261231T131000Z
+DTSTART:20270107T150000Z
+DTEND:20270107T170000Z
+SUMMARY:Bronx car auction\, 98 lots
+LOCATION:Five J's\, 4825 Baldwin Street\, Bronx\, NY 10470
+DESCRIPTION:NYC Sheriff vehicle auction\, 98 lots\, 63 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-010726-bronx\nCity list: http
+ s://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-010726-bronx.
+ pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-010726-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:auction-010827-bronx@nyc-auction-scout
 DTSTAMP:20261230T023800Z
 LAST-MODIFIED:20261230T023800Z
