@@ -392,6 +392,24 @@ URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011327-bronx
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:auction-011327-brooklyn@nyc-auction-scout
+DTSTAMP:20261231T174900Z
+LAST-MODIFIED:20261231T174900Z
+DTSTART:20270113T150000Z
+DTEND:20270113T170000Z
+SUMMARY:Brooklyn car auction\, 80 lots
+LOCATION:Breen Brothers Towing\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 80 lots\, 45 with no lienholder l
+ isted.\nStarts 10:00am. The city lists no end time\, so the 2 hours shown 
+ are a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altec
+ bx.github.io/NYC-Auction-Scout/#sale=auction-011327-brooklyn\nCity list: h
+ ttps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011327-bro
+ oklyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011327-brookl
+ yn
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:auction-011426-queens@nyc-auction-scout
 DTSTAMP:20261231T131000Z
 LAST-MODIFIED:20261231T131000Z
@@ -423,6 +441,24 @@ DESCRIPTION:NYC Sheriff vehicle auction\, 38 lots\, 7 with no lienholder li
  ://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011527-bronx.p
  df
 URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011527-bronx
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:auction-011527-brooklyn@nyc-auction-scout
+DTSTAMP:20261231T174900Z
+LAST-MODIFIED:20261231T174900Z
+DTSTART:20270115T143000Z
+DTEND:20270115T163000Z
+SUMMARY:Brooklyn car auction\, 96 lots
+LOCATION:Breen Bros Towing Inc\, 1908 Shore Parkway\, Brooklyn\, NY 11214
+DESCRIPTION:NYC Sheriff vehicle auction\, 96 lots\, 65 with no lienholder l
+ isted.\nStarts 9:30am. The city lists no end time\, so the 2 hours shown a
+ re a placeholder.\nCash only\, no keys\, sold as is.\nLots: https://altecb
+ x.github.io/NYC-Auction-Scout/#sale=auction-011527-brooklyn\nCity list: ht
+ tps://www.nyc.gov/assets/finance/downloads/pdf/auction/auction-011527-broo
+ klyn.pdf
+URL:https://altecbx.github.io/NYC-Auction-Scout/#sale=auction-011527-brookl
+ yn
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
